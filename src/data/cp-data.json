@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-29T14:59:48.568Z",
+    "updatedAt": "2026-11-29T23:40:22.829Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,10 +9,14 @@
     }
   },
   "overview": {
-    "totalSolved": 874,
-    "totalSubmissions": 1828,
+    "totalSolved": 875,
+    "totalSubmissions": 1836,
     "activePlatformsCount": 4,
     "heatmap": {
+      "2026-11-29": {
+        "tries": 3,
+        "ac": 0
+      },
       "2026-11-28": {
         "tries": 2,
         "ac": 2
@@ -110,7 +114,7 @@
         "ac": 3
       },
       "2026-10-01": {
-        "tries": 8,
+        "tries": 9,
         "ac": 6
       },
       "2026-09-30": {
@@ -150,8 +154,8 @@
         "ac": 5
       },
       "2026-09-21": {
-        "tries": 24,
-        "ac": 13
+        "tries": 23,
+        "ac": 12
       },
       "2026-09-19": {
         "tries": 7,
@@ -186,7 +190,7 @@
         "ac": 18
       },
       "2026-09-06": {
-        "tries": 6,
+        "tries": 7,
         "ac": 4
       },
       "2026-09-03": {
@@ -390,7 +394,7 @@
         "ac": 1
       },
       "2025-11-28": {
-        "tries": 25,
+        "tries": 26,
         "ac": 6
       },
       "2025-11-27": {
@@ -406,8 +410,8 @@
         "ac": 7
       },
       "2025-11-24": {
-        "tries": 105,
-        "ac": 53
+        "tries": 108,
+        "ac": 55
       },
       "2026-08-25": {
         "tries": 1,
@@ -644,19 +648,19 @@
     },
     "topLanguage": {
       "name": "C++20",
-      "count": 1042
+      "count": 1050
     }
   },
   "platforms": {
     "tlx": {
       "handle": "aycaaa",
       "url": "https://tlx.toki.id/profiles/aycaaa",
-      "totalSubmissions": 987,
-      "totalSolved": 494,
-      "uniqueProblemsSolved": 430,
+      "totalSubmissions": 995,
+      "totalSolved": 495,
+      "uniqueProblemsSolved": 431,
       "totalAcSubmissions": 487,
       "languages": {
-        "Cpp20": 952,
+        "Cpp20": 960,
         "Pascal": 18,
         "C": 10,
         "Cpp17": 2,
@@ -664,6 +668,10 @@
         "Rust2021": 3
       },
       "dailyCalendar": {
+        "2026-11-29": {
+          "tries": 3,
+          "ac": 0
+        },
         "2026-11-28": {
           "tries": 1,
           "ac": 1
@@ -761,7 +769,7 @@
           "ac": 2
         },
         "2026-10-01": {
-          "tries": 8,
+          "tries": 9,
           "ac": 6
         },
         "2026-09-30": {
@@ -801,8 +809,8 @@
           "ac": 5
         },
         "2026-09-21": {
-          "tries": 24,
-          "ac": 13
+          "tries": 23,
+          "ac": 12
         },
         "2026-09-19": {
           "tries": 7,
@@ -837,7 +845,7 @@
           "ac": 18
         },
         "2026-09-06": {
-          "tries": 6,
+          "tries": 7,
           "ac": 4
         },
         "2026-09-03": {
@@ -1041,7 +1049,7 @@
           "ac": 1
         },
         "2025-11-28": {
-          "tries": 25,
+          "tries": 26,
           "ac": 6
         },
         "2025-11-27": {
@@ -1057,8 +1065,8 @@
           "ac": 7
         },
         "2025-11-24": {
-          "tries": 105,
-          "ac": 53
+          "tries": 108,
+          "ac": 55
         }
       },
       "recentSolved": [
@@ -2321,16 +2329,6 @@
           "difficulty": "-",
           "url": "https://tlx.toki.id/submissions/6050637",
           "solvedAt": "2026-09-21T17:47:26.106Z"
-        },
-        {
-          "id": "tlx-6050630",
-          "platform": "tlx",
-          "title": "Lampu Hias Warna-Warni",
-          "category": "KSN-P Informatika 2020 - Bagian B",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/6050630",
-          "solvedAt": "2026-09-21T17:39:14.755Z"
         },
         {
           "id": "tlx-6047692",
@@ -4943,6 +4941,16 @@
           "solvedAt": "2025-11-24T16:47:51.765Z"
         },
         {
+          "id": "tlx-4650685",
+          "platform": "tlx",
+          "title": "Kalkulator String",
+          "category": "Tipe Data Lainnya",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/4650685",
+          "solvedAt": "2025-11-24T16:47:20.506Z"
+        },
+        {
           "id": "tlx-4650682",
           "platform": "tlx",
           "title": "Tipe Data std::vector",
@@ -5071,6 +5079,16 @@
           "difficulty": "-",
           "url": "https://tlx.toki.id/submissions/4650610",
           "solvedAt": "2025-11-24T16:04:33.451Z"
+        },
+        {
+          "id": "tlx-4650598",
+          "platform": "tlx",
+          "title": "Toko Kandang II",
+          "category": "Larik (Array)",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/4650598",
+          "solvedAt": "2025-11-24T15:54:33.525Z"
         },
         {
           "id": "tlx-4650595",
@@ -6276,7 +6294,7 @@
     "leetcode": {
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
-      "ranking": 1124194,
+      "ranking": 1117554,
       "totalSolved": 161,
       "easySolved": 67,
       "mediumSolved": 73,

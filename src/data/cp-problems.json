@@ -1,7 +1,17 @@
 {
-  "lastUpdated": "2026-11-28T23:19:17.145Z",
-  "totalProblems": 814,
+  "lastUpdated": "2026-11-29T05:28:28.577Z",
+  "totalProblems": 815,
   "problems": [
+    {
+      "id": "lc-1795909240",
+      "platform": "leetcode",
+      "title": "Maximum Number of Items From Sale II",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/",
+      "solvedAt": "2026-11-28T23:40:40.000Z"
+    },
     {
       "id": "tlx-6346772",
       "platform": "tlx",

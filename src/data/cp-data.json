@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-28T23:19:17.142Z",
+    "updatedAt": "2026-11-29T05:28:28.574Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,13 +9,13 @@
     }
   },
   "overview": {
-    "totalSolved": 873,
-    "totalSubmissions": 1827,
+    "totalSolved": 874,
+    "totalSubmissions": 1828,
     "activePlatformsCount": 4,
     "heatmap": {
       "2026-11-28": {
-        "tries": 1,
-        "ac": 1
+        "tries": 2,
+        "ac": 2
       },
       "2026-11-27": {
         "tries": 2,
@@ -38,8 +38,8 @@
         "ac": 7
       },
       "2026-11-15": {
-        "tries": 11,
-        "ac": 10
+        "tries": 10,
+        "ac": 9
       },
       "2026-11-13": {
         "tries": 3,
@@ -6277,11 +6277,15 @@
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
       "ranking": 1124194,
-      "totalSolved": 160,
+      "totalSolved": 161,
       "easySolved": 67,
-      "mediumSolved": 72,
+      "mediumSolved": 73,
       "hardSolved": 21,
       "dailyCalendar": {
+        "2026-11-28": {
+          "tries": 1,
+          "ac": 1
+        },
         "2026-11-27": {
           "tries": 1,
           "ac": 1
@@ -6331,11 +6335,21 @@
           "ac": 1
         },
         "2026-11-15": {
-          "tries": 7,
-          "ac": 7
+          "tries": 6,
+          "ac": 6
         }
       },
       "recentSolved": [
+        {
+          "id": "lc-1795909240",
+          "platform": "leetcode",
+          "title": "Maximum Number of Items From Sale II",
+          "category": "Array",
+          "language": "C++20",
+          "difficulty": "Medium",
+          "url": "https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/",
+          "solvedAt": "2026-11-28T23:40:40.000Z"
+        },
         {
           "id": "lc-1795752456",
           "platform": "leetcode",
@@ -6525,16 +6539,6 @@
           "difficulty": "Hard",
           "url": "https://leetcode.com/problems/sudoku-solver/",
           "solvedAt": "2026-11-15T07:56:55.000Z"
-        },
-        {
-          "id": "lc-1794727662",
-          "platform": "leetcode",
-          "title": "Valid Sudoku",
-          "category": "Array",
-          "language": "C++20",
-          "difficulty": "Medium",
-          "url": "https://leetcode.com/problems/valid-sudoku/",
-          "solvedAt": "2026-11-15T07:27:42.000Z"
         }
       ]
     },
@@ -6970,6 +6974,16 @@
     }
   },
   "recentGlobalFeed": [
+    {
+      "id": "lc-1795909240",
+      "platform": "leetcode",
+      "title": "Maximum Number of Items From Sale II",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/",
+      "solvedAt": "2026-11-28T23:40:40.000Z"
+    },
     {
       "id": "tlx-6346772",
       "platform": "tlx",

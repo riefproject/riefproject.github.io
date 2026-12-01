@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-30T18:57:49.899Z",
+    "updatedAt": "2026-12-01T14:06:14.934Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,10 +9,14 @@
     }
   },
   "overview": {
-    "totalSolved": 875,
-    "totalSubmissions": 1836,
+    "totalSolved": 878,
+    "totalSubmissions": 1837,
     "activePlatformsCount": 4,
     "heatmap": {
+      "2026-12-01": {
+        "tries": 3,
+        "ac": 3
+      },
       "2026-11-29": {
         "tries": 3,
         "ac": 0
@@ -42,8 +46,8 @@
         "ac": 7
       },
       "2026-11-15": {
-        "tries": 10,
-        "ac": 9
+        "tries": 9,
+        "ac": 8
       },
       "2026-11-13": {
         "tries": 3,
@@ -154,8 +158,8 @@
         "ac": 5
       },
       "2026-09-21": {
-        "tries": 23,
-        "ac": 12
+        "tries": 24,
+        "ac": 13
       },
       "2026-09-19": {
         "tries": 7,
@@ -174,8 +178,8 @@
         "ac": 1
       },
       "2026-09-11": {
-        "tries": 7,
-        "ac": 6
+        "tries": 6,
+        "ac": 5
       },
       "2026-09-09": {
         "tries": 3,
@@ -198,8 +202,8 @@
         "ac": 7
       },
       "2026-09-02": {
-        "tries": 7,
-        "ac": 3
+        "tries": 6,
+        "ac": 2
       },
       "2026-08-29": {
         "tries": 12,
@@ -274,7 +278,7 @@
         "ac": 1
       },
       "2026-07-17": {
-        "tries": 40,
+        "tries": 41,
         "ac": 12
       },
       "2026-07-16": {
@@ -342,7 +346,7 @@
         "ac": 2
       },
       "2026-03-19": {
-        "tries": 12,
+        "tries": 11,
         "ac": 3
       },
       "2026-02-27": {
@@ -378,8 +382,8 @@
         "ac": 4
       },
       "2025-12-06": {
-        "tries": 3,
-        "ac": 2
+        "tries": 2,
+        "ac": 1
       },
       "2025-12-03": {
         "tries": 1,
@@ -656,9 +660,9 @@
       "handle": "aycaaa",
       "url": "https://tlx.toki.id/profiles/aycaaa",
       "totalSubmissions": 995,
-      "totalSolved": 495,
-      "uniqueProblemsSolved": 431,
-      "totalAcSubmissions": 487,
+      "totalSolved": 497,
+      "uniqueProblemsSolved": 434,
+      "totalAcSubmissions": 489,
       "languages": {
         "Cpp20": 960,
         "Pascal": 18,
@@ -668,6 +672,10 @@
         "Rust2021": 3
       },
       "dailyCalendar": {
+        "2026-12-01": {
+          "tries": 2,
+          "ac": 2
+        },
         "2026-11-29": {
           "tries": 3,
           "ac": 0
@@ -809,8 +817,8 @@
           "ac": 5
         },
         "2026-09-21": {
-          "tries": 23,
-          "ac": 12
+          "tries": 24,
+          "ac": 13
         },
         "2026-09-19": {
           "tries": 7,
@@ -829,8 +837,8 @@
           "ac": 1
         },
         "2026-09-11": {
-          "tries": 7,
-          "ac": 6
+          "tries": 6,
+          "ac": 5
         },
         "2026-09-09": {
           "tries": 3,
@@ -853,8 +861,8 @@
           "ac": 7
         },
         "2026-09-02": {
-          "tries": 7,
-          "ac": 3
+          "tries": 6,
+          "ac": 2
         },
         "2026-08-29": {
           "tries": 12,
@@ -929,7 +937,7 @@
           "ac": 1
         },
         "2026-07-17": {
-          "tries": 40,
+          "tries": 41,
           "ac": 12
         },
         "2026-07-16": {
@@ -997,7 +1005,7 @@
           "ac": 2
         },
         "2026-03-19": {
-          "tries": 12,
+          "tries": 11,
           "ac": 3
         },
         "2026-02-27": {
@@ -1033,8 +1041,8 @@
           "ac": 4
         },
         "2025-12-06": {
-          "tries": 3,
-          "ac": 2
+          "tries": 2,
+          "ac": 1
         },
         "2025-12-03": {
           "tries": 1,
@@ -1070,6 +1078,26 @@
         }
       },
       "recentSolved": [
+        {
+          "id": "tlx-6352123",
+          "platform": "tlx",
+          "title": "Danse Macabre",
+          "category": "ICPC Jakarta 2026",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6352123",
+          "solvedAt": "2026-12-01T13:46:59.732Z"
+        },
+        {
+          "id": "tlx-6352058",
+          "platform": "tlx",
+          "title": "How to Make Otoge Kyoku!",
+          "category": "ICPC Jakarta 2026",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6352058",
+          "solvedAt": "2026-12-01T13:26:11.662Z"
+        },
         {
           "id": "tlx-6346772",
           "platform": "tlx",
@@ -2331,6 +2359,16 @@
           "solvedAt": "2026-09-21T17:47:26.106Z"
         },
         {
+          "id": "tlx-6050630",
+          "platform": "tlx",
+          "title": "Lampu Hias Warna-Warni",
+          "category": "KSN-P Informatika 2020 - Bagian B",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6050630",
+          "solvedAt": "2026-09-21T17:39:14.755Z"
+        },
+        {
           "id": "tlx-6047692",
           "platform": "tlx",
           "title": "Vitamin",
@@ -2901,16 +2939,6 @@
           "solvedAt": "2026-09-02T11:43:28.425Z"
         },
         {
-          "id": "tlx-5939699",
-          "platform": "tlx",
-          "title": "Amateur Architect",
-          "category": "COMPFEST 18 - Penyisihan CPC Junior",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/5939699",
-          "solvedAt": "2026-09-02T11:42:53.591Z"
-        },
-        {
           "id": "tlx-5938804",
           "platform": "tlx",
           "title": "Pembangkit Listrik",
@@ -3079,6 +3107,16 @@
           "difficulty": "-",
           "url": "https://tlx.toki.id/submissions/5889874",
           "solvedAt": "2026-08-26T05:12:02.898Z"
+        },
+        {
+          "id": "tlx-5875341",
+          "platform": "tlx",
+          "title": "Amateur Architect",
+          "category": "COMPFEST 18 - Penyisihan CPC Senior",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/5875341",
+          "solvedAt": "2026-08-23T15:19:24.446Z"
         },
         {
           "id": "tlx-5875280",
@@ -6294,12 +6332,16 @@
     "leetcode": {
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
-      "ranking": 1118007,
-      "totalSolved": 161,
+      "ranking": 1118431,
+      "totalSolved": 162,
       "easySolved": 67,
-      "mediumSolved": 73,
+      "mediumSolved": 74,
       "hardSolved": 21,
       "dailyCalendar": {
+        "2026-12-01": {
+          "tries": 1,
+          "ac": 1
+        },
         "2026-11-28": {
           "tries": 1,
           "ac": 1
@@ -6353,11 +6395,21 @@
           "ac": 1
         },
         "2026-11-15": {
-          "tries": 6,
-          "ac": 6
+          "tries": 5,
+          "ac": 5
         }
       },
       "recentSolved": [
+        {
+          "id": "lc-1796124395",
+          "platform": "leetcode",
+          "title": "Ugly Number III",
+          "category": "Math",
+          "language": "C++20",
+          "difficulty": "Medium",
+          "url": "https://leetcode.com/problems/ugly-number-iii/",
+          "solvedAt": "2026-12-01T11:26:35.000Z"
+        },
         {
           "id": "lc-1795909240",
           "platform": "leetcode",
@@ -6547,16 +6599,6 @@
           "difficulty": "Medium",
           "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
           "solvedAt": "2026-11-15T08:09:04.000Z"
-        },
-        {
-          "id": "lc-1794729415",
-          "platform": "leetcode",
-          "title": "Sudoku Solver",
-          "category": "Array",
-          "language": "C++20",
-          "difficulty": "Hard",
-          "url": "https://leetcode.com/problems/sudoku-solver/",
-          "solvedAt": "2026-11-15T07:56:55.000Z"
         }
       ]
     },
@@ -6992,6 +7034,36 @@
     }
   },
   "recentGlobalFeed": [
+    {
+      "id": "tlx-6352123",
+      "platform": "tlx",
+      "title": "Danse Macabre",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352123",
+      "solvedAt": "2026-12-01T13:46:59.732Z"
+    },
+    {
+      "id": "tlx-6352058",
+      "platform": "tlx",
+      "title": "How to Make Otoge Kyoku!",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352058",
+      "solvedAt": "2026-12-01T13:26:11.662Z"
+    },
+    {
+      "id": "lc-1796124395",
+      "platform": "leetcode",
+      "title": "Ugly Number III",
+      "category": "Math",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/ugly-number-iii/",
+      "solvedAt": "2026-12-01T11:26:35.000Z"
+    },
     {
       "id": "lc-1795909240",
       "platform": "leetcode",
@@ -9923,16 +9995,6 @@
       "solvedAt": "2026-09-02T11:43:28.425Z"
     },
     {
-      "id": "tlx-5939699",
-      "platform": "tlx",
-      "title": "Amateur Architect",
-      "category": "COMPFEST 18 - Penyisihan CPC Junior",
-      "language": "Cpp20",
-      "difficulty": "-",
-      "url": "https://tlx.toki.id/submissions/5939699",
-      "solvedAt": "2026-09-02T11:42:53.591Z"
-    },
-    {
       "id": "tlx-5938804",
       "platform": "tlx",
       "title": "Pembangkit Listrik",
@@ -10101,6 +10163,16 @@
       "difficulty": "-",
       "url": "https://tlx.toki.id/submissions/5889874",
       "solvedAt": "2026-08-26T05:12:02.898Z"
+    },
+    {
+      "id": "tlx-5875341",
+      "platform": "tlx",
+      "title": "Amateur Architect",
+      "category": "COMPFEST 18 - Penyisihan CPC Senior",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/5875341",
+      "solvedAt": "2026-08-23T15:19:24.446Z"
     },
     {
       "id": "tlx-5875280",

@@ -1,7 +1,37 @@
 {
-  "lastUpdated": "2026-11-30T18:57:49.902Z",
-  "totalProblems": 815,
+  "lastUpdated": "2026-12-01T14:06:14.938Z",
+  "totalProblems": 818,
   "problems": [
+    {
+      "id": "tlx-6352123",
+      "platform": "tlx",
+      "title": "Danse Macabre",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352123",
+      "solvedAt": "2026-12-01T13:46:59.732Z"
+    },
+    {
+      "id": "tlx-6352058",
+      "platform": "tlx",
+      "title": "How to Make Otoge Kyoku!",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352058",
+      "solvedAt": "2026-12-01T13:26:11.662Z"
+    },
+    {
+      "id": "lc-1796124395",
+      "platform": "leetcode",
+      "title": "Ugly Number III",
+      "category": "Math",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/ugly-number-iii/",
+      "solvedAt": "2026-12-01T11:26:35.000Z"
+    },
     {
       "id": "lc-1795909240",
       "platform": "leetcode",
@@ -2933,16 +2963,6 @@
       "solvedAt": "2026-09-02T11:43:28.425Z"
     },
     {
-      "id": "tlx-5939699",
-      "platform": "tlx",
-      "title": "Amateur Architect",
-      "category": "COMPFEST 18 - Penyisihan CPC Junior",
-      "language": "Cpp20",
-      "difficulty": "-",
-      "url": "https://tlx.toki.id/submissions/5939699",
-      "solvedAt": "2026-09-02T11:42:53.591Z"
-    },
-    {
       "id": "tlx-5938804",
       "platform": "tlx",
       "title": "Pembangkit Listrik",
@@ -3111,6 +3131,16 @@
       "difficulty": "-",
       "url": "https://tlx.toki.id/submissions/5889874",
       "solvedAt": "2026-08-26T05:12:02.898Z"
+    },
+    {
+      "id": "tlx-5875341",
+      "platform": "tlx",
+      "title": "Amateur Architect",
+      "category": "COMPFEST 18 - Penyisihan CPC Senior",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/5875341",
+      "solvedAt": "2026-08-23T15:19:24.446Z"
     },
     {
       "id": "tlx-5875280",

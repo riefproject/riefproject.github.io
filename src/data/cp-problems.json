@@ -1,7 +1,77 @@
 {
-  "lastUpdated": "2026-12-01T14:06:14.938Z",
-  "totalProblems": 818,
+  "lastUpdated": "2026-12-02T14:51:40.870Z",
+  "totalProblems": 824,
   "problems": [
+    {
+      "id": "tlx-6353152",
+      "platform": "tlx",
+      "title": "Eksaminasi Tahap Akhir",
+      "category": "Arkavidia 9.0 - Penyisihan CP",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6353152",
+      "solvedAt": "2026-12-02T08:58:41.691Z"
+    },
+    {
+      "id": "tlx-6353107",
+      "platform": "tlx",
+      "title": "Hymne Der Primzahl",
+      "category": "Arkavidia 9.0 - Penyisihan CP",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6353107",
+      "solvedAt": "2026-12-02T07:44:51.739Z"
+    },
+    {
+      "id": "tlx-6353041",
+      "platform": "tlx",
+      "title": "Bagahagasaga Kigivaga",
+      "category": "Arkavidia 9.0 - Penyisihan CP",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6353041",
+      "solvedAt": "2026-12-02T06:55:33.475Z"
+    },
+    {
+      "id": "tlx-6353008",
+      "platform": "tlx",
+      "title": "Belajar Bit",
+      "category": "Arkavidia 10.0 - Penyisihan CP",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6353008",
+      "solvedAt": "2026-12-02T06:30:33.749Z"
+    },
+    {
+      "id": "tlx-6352394",
+      "platform": "tlx",
+      "title": "Equiangular Hexacontaheptagon",
+      "category": "ICPC Jakarta 2026",
+      "language": "C",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352394",
+      "solvedAt": "2026-12-01T16:09:57.451Z"
+    },
+    {
+      "id": "tlx-6352385",
+      "platform": "tlx",
+      "title": "Grid Game V: Vengeance",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352385",
+      "solvedAt": "2026-12-01T15:46:09.475Z"
+    },
+    {
+      "id": "tlx-6352238",
+      "platform": "tlx",
+      "title": "Surely Colourable",
+      "category": "ICPC Jakarta 2026",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6352238",
+      "solvedAt": "2026-12-01T14:22:53.918Z"
+    },
     {
       "id": "tlx-6352123",
       "platform": "tlx",
@@ -2963,6 +3033,16 @@
       "solvedAt": "2026-09-02T11:43:28.425Z"
     },
     {
+      "id": "tlx-5939699",
+      "platform": "tlx",
+      "title": "Amateur Architect",
+      "category": "COMPFEST 18 - Penyisihan CPC Junior",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/5939699",
+      "solvedAt": "2026-09-02T11:42:53.591Z"
+    },
+    {
       "id": "tlx-5938804",
       "platform": "tlx",
       "title": "Pembangkit Listrik",
@@ -3133,16 +3213,6 @@
       "solvedAt": "2026-08-26T05:12:02.898Z"
     },
     {
-      "id": "tlx-5875341",
-      "platform": "tlx",
-      "title": "Amateur Architect",
-      "category": "COMPFEST 18 - Penyisihan CPC Senior",
-      "language": "Cpp20",
-      "difficulty": "-",
-      "url": "https://tlx.toki.id/submissions/5875341",
-      "solvedAt": "2026-08-23T15:19:24.446Z"
-    },
-    {
       "id": "tlx-5875280",
       "platform": "tlx",
       "title": "Grasp the Median",
@@ -3251,16 +3321,6 @@
       "difficulty": "-",
       "url": "https://tlx.toki.id/submissions/5846913",
       "solvedAt": "2026-08-19T03:12:01.733Z"
-    },
-    {
-      "id": "tlx-5832340",
-      "platform": "tlx",
-      "title": "Belajar Bit",
-      "category": "COMPFEST 17 - Penyisihan CPC Junior",
-      "language": "Cpp20",
-      "difficulty": "-",
-      "url": "https://tlx.toki.id/submissions/5832340",
-      "solvedAt": "2026-08-15T07:44:24.043Z"
     },
     {
       "id": "tlx-5832216",

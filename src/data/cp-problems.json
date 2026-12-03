@@ -1,7 +1,17 @@
 {
-  "lastUpdated": "2026-12-02T14:51:40.870Z",
-  "totalProblems": 824,
+  "lastUpdated": "2026-12-03T19:17:48.019Z",
+  "totalProblems": 825,
   "problems": [
+    {
+      "id": "lc-1796227408",
+      "platform": "leetcode",
+      "title": "Smallest String With Swaps",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
+      "solvedAt": "2026-12-02T16:03:28.000Z"
+    },
     {
       "id": "tlx-6353152",
       "platform": "tlx",

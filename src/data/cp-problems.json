@@ -1,7 +1,47 @@
 {
-  "lastUpdated": "2026-12-05T15:10:17.136Z",
-  "totalProblems": 825,
+  "lastUpdated": "2026-12-05T23:47:53.509Z",
+  "totalProblems": 829,
   "problems": [
+    {
+      "id": "cf-401004616",
+      "platform": "codeforces",
+      "title": "Drama (2294D)",
+      "category": "bitmasks",
+      "language": "C++23 (GCC 14-64, msys2)",
+      "difficulty": "800",
+      "url": "https://codeforces.com/contest/2294/problem/D",
+      "solvedAt": "2026-12-05T16:24:50.000Z"
+    },
+    {
+      "id": "cf-400996374",
+      "platform": "codeforces",
+      "title": "Double Split Experiment (2294C)",
+      "category": "brute force",
+      "language": "C++23 (GCC 14-64, msys2)",
+      "difficulty": "800",
+      "url": "https://codeforces.com/contest/2294/problem/C",
+      "solvedAt": "2026-12-05T15:49:28.000Z"
+    },
+    {
+      "id": "cf-400993622",
+      "platform": "codeforces",
+      "title": "Koshary II (2294B)",
+      "category": "constructive algorithms",
+      "language": "C++23 (GCC 14-64, msys2)",
+      "difficulty": "800",
+      "url": "https://codeforces.com/contest/2294/problem/B",
+      "solvedAt": "2026-12-05T15:39:42.000Z"
+    },
+    {
+      "id": "cf-400991928",
+      "platform": "codeforces",
+      "title": "Domino String (2294A)",
+      "category": "greedy",
+      "language": "C++23 (GCC 14-64, msys2)",
+      "difficulty": "800",
+      "url": "https://codeforces.com/contest/2294/problem/A",
+      "solvedAt": "2026-12-05T15:34:16.000Z"
+    },
     {
       "id": "lc-1796227408",
       "platform": "leetcode",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T12:51:00.129Z",
+    "updatedAt": "2026-12-05T00:36:31.873Z",
     "source": "scheduled-crawl"
   },
   "overview": {
@@ -1115,7 +1115,7 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-04T12:50:59.351Z",
+        "updatedAt": "2026-12-05T00:36:31.067Z",
         "username": "riefproject",
         "source": "github-public-api"
       },

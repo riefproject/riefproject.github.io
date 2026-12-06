@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-05T23:47:53.506Z",
+    "updatedAt": "2026-12-06T05:41:02.112Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -5436,6 +5436,7 @@
       "tagsCount": {
         "bitmasks": 4,
         "brute force": 13,
+        "dfs and similar": 2,
         "dp": 2,
         "data structures": 2,
         "math": 22,
@@ -5450,7 +5451,6 @@
         "interactive": 1,
         "number theory": 4,
         "sortings": 5,
-        "dfs and similar": 1,
         "fft": 1,
         "trees": 1,
         "geometry": 1,

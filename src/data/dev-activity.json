@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-06T23:53:05.476Z",
+    "updatedAt": "2026-12-07T06:01:35.231Z",
     "source": "scheduled-crawl"
   },
   "overview": {
@@ -1115,7 +1115,7 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-06T23:53:04.791Z",
+        "updatedAt": "2026-12-07T06:01:34.395Z",
         "username": "riefproject",
         "source": "github-public-api"
       },
@@ -5728,7 +5728,7 @@
           "description": "Bioskopku is a fast and efficient CLI-based cinema ticket booking system with real-time management and multi-role support. Inspired by modern cinemas, it features modular architecture, automated validation, and CSV-based storage, making it a lightweight yet powerful solution. 🚀",
           "language": "C",
           "stars": 1,
-          "forks": 0,
+          "forks": 1,
           "updatedAt": "2025-12-15T16:28:08Z",
           "archived": false,
           "topics": [

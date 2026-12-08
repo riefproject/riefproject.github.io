@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T06:01:35.231Z",
+    "updatedAt": "2026-12-08T01:11:46.967Z",
     "source": "scheduled-crawl"
   },
   "overview": {
@@ -1115,7 +1115,7 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-07T06:01:34.395Z",
+        "updatedAt": "2026-12-08T01:11:45.784Z",
         "username": "riefproject",
         "source": "github-public-api"
       },
@@ -5533,54 +5533,54 @@
       },
       "languages": [
         {
+          "name": "C++",
+          "bytes": 4741984,
+          "percentage": 34.4
+        },
+        {
           "name": "C",
           "bytes": 3630085,
-          "percentage": 37.9
+          "percentage": 26.3
         },
         {
           "name": "PHP",
           "bytes": 1164717,
-          "percentage": 12.2
+          "percentage": 8.4
         },
         {
           "name": "Dart",
           "bytes": 1087627,
-          "percentage": 11.4
+          "percentage": 7.9
         },
         {
           "name": "Vue",
           "bytes": 1023118,
-          "percentage": 10.7
-        },
-        {
-          "name": "C++",
-          "bytes": 509490,
-          "percentage": 5.3
+          "percentage": 7.4
         },
         {
           "name": "JavaScript",
           "bytes": 397384,
-          "percentage": 4.1
+          "percentage": 2.9
         },
         {
           "name": "Java",
-          "bytes": 293744,
-          "percentage": 3.1
+          "bytes": 276432,
+          "percentage": 2
         },
         {
           "name": "Blade",
           "bytes": 263159,
-          "percentage": 2.7
+          "percentage": 1.9
         },
         {
           "name": "C#",
           "bytes": 228720,
-          "percentage": 2.4
+          "percentage": 1.7
         },
         {
           "name": "Go",
           "bytes": 194034,
-          "percentage": 2
+          "percentage": 1.4
         }
       ],
       "topRepos": [
@@ -5609,6 +5609,31 @@
             "pseudocode",
             "struct",
             "study-cases"
+          ]
+        },
+        {
+          "name": "xcreeptor",
+          "fullName": "riefproject/xcreeptor",
+          "url": "https://github.com/riefproject/xcreeptor",
+          "description": "Secure your data with Xcreeptor, a C++ encryption utility with a lightweight Raylib GUI. It uses a layered model (Substitution Cipher + AES-256-CBC) for robust protection. Offers secure account management with SHA-256 PIN hashing, encrypted key storage, and a built-in password generator.",
+          "language": "C++",
+          "stars": 2,
+          "forks": 0,
+          "updatedAt": "2026-12-07T10:38:02Z",
+          "archived": false,
+          "topics": [
+            "aes-256",
+            "cpp17",
+            "cryptography",
+            "desktop-application",
+            "encryption-decryption",
+            "openssl",
+            "password-generator",
+            "raygui",
+            "raylib",
+            "secure-storage",
+            "security",
+            "sha-256"
           ]
         },
         {
@@ -5746,32 +5771,6 @@
             "management",
             "openssl",
             "role-based-access-control"
-          ]
-        },
-        {
-          "name": "reestruct",
-          "fullName": "riefproject/reestruct",
-          "url": "https://github.com/riefproject/reestruct",
-          "description": "C data structure library featuring a type-agnostic design via void*. Offers memory-safe implementations of Singly/Doubly Linked Lists, Stacks, Queues, and Deques with a consistent API. Supports both static (.a) and dynamic (.dll/.so) builds for easy integration into any C project.",
-          "language": "C",
-          "stars": 1,
-          "forks": 0,
-          "updatedAt": "2025-12-15T14:57:50Z",
-          "archived": false,
-          "topics": [
-            "binary-tree",
-            "c",
-            "data-structures",
-            "deque",
-            "generic-programming",
-            "hash-map",
-            "library",
-            "linked-list",
-            "memory-management",
-            "queue",
-            "reestruct",
-            "stack",
-            "tree"
           ]
         }
       ],

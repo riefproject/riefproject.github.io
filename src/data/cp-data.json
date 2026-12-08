@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T06:01:52.549Z",
+    "updatedAt": "2026-12-08T01:12:01.234Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -5437,7 +5437,7 @@
         "bitmasks": 4,
         "brute force": 13,
         "dfs and similar": 2,
-        "dp": 3,
+        "dp": 2,
         "data structures": 2,
         "math": 22,
         "constructive algorithms": 3,
@@ -6378,7 +6378,7 @@
     "leetcode": {
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
-      "ranking": 1106913,
+      "ranking": 1107398,
       "totalSolved": 163,
       "easySolved": 66,
       "mediumSolved": 76,

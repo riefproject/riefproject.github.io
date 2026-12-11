@@ -1,6 +1,6 @@
 {
-  "overviewTotalSolved": 889,
-  "overviewTotalSubmissions": 1850,
+  "overviewTotalSolved": 890,
+  "overviewTotalSubmissions": 1851,
   "primaryLanguageName": "C++20",
   "primaryLanguageCount": 1054,
   "tlxTotalSolved": 503,
@@ -10,10 +10,10 @@
   "codeforcesRating": 1853,
   "codeforcesRank": "expert",
   "codeforcesTotalSubmissions": 272,
-  "leetcodeTotalSolved": 163,
+  "leetcodeTotalSolved": 164,
   "leetcodeEasySolved": 66,
-  "leetcodeMediumSolved": 76,
+  "leetcodeMediumSolved": 77,
   "leetcodeHardSolved": 21,
-  "leetcodeRanking": 1108542,
+  "leetcodeRanking": 1102088,
   "hackerrankTotalSolved": 147
 }

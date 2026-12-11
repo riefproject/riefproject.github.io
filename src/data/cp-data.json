@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-10T12:50:35.511Z",
+    "updatedAt": "2026-12-11T08:51:05.163Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,8 +9,8 @@
     }
   },
   "overview": {
-    "totalSolved": 889,
-    "totalSubmissions": 1850,
+    "totalSolved": 890,
+    "totalSubmissions": 1851,
     "activePlatformsCount": 4,
     "heatmap": {
       "2026-12-02": {
@@ -50,8 +50,8 @@
         "ac": 7
       },
       "2026-11-15": {
-        "tries": 8,
-        "ac": 7
+        "tries": 7,
+        "ac": 6
       },
       "2026-11-13": {
         "tries": 3,
@@ -520,6 +520,10 @@
       "2024-10-29": {
         "tries": 17,
         "ac": 10
+      },
+      "2026-12-10": {
+        "tries": 1,
+        "ac": 1
       },
       "2026-11-26": {
         "tries": 1,
@@ -6386,12 +6390,16 @@
     "leetcode": {
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
-      "ranking": 1108542,
-      "totalSolved": 163,
+      "ranking": 1102088,
+      "totalSolved": 164,
       "easySolved": 66,
-      "mediumSolved": 76,
+      "mediumSolved": 77,
       "hardSolved": 21,
       "dailyCalendar": {
+        "2026-12-10": {
+          "tries": 1,
+          "ac": 1
+        },
         "2026-12-02": {
           "tries": 1,
           "ac": 1
@@ -6453,11 +6461,21 @@
           "ac": 1
         },
         "2026-11-15": {
-          "tries": 4,
-          "ac": 4
+          "tries": 3,
+          "ac": 3
         }
       },
       "recentSolved": [
+        {
+          "id": "lc-1796864113",
+          "platform": "leetcode",
+          "title": "Replace Elements in an Array",
+          "category": "Array",
+          "language": "C++20",
+          "difficulty": "Medium",
+          "url": "https://leetcode.com/problems/replace-elements-in-an-array/",
+          "solvedAt": "2026-12-10T00:55:13.000Z"
+        },
         {
           "id": "lc-1796227408",
           "platform": "leetcode",
@@ -6647,16 +6665,6 @@
           "difficulty": "Hard",
           "url": "https://leetcode.com/problems/n-queens/",
           "solvedAt": "2026-11-15T09:10:10.000Z"
-        },
-        {
-          "id": "lc-1794731999",
-          "platform": "leetcode",
-          "title": "First Missing Positive",
-          "category": "Array",
-          "language": "C++20",
-          "difficulty": "Hard",
-          "url": "https://leetcode.com/problems/first-missing-positive/",
-          "solvedAt": "2026-11-15T08:39:59.000Z"
         }
       ]
     },
@@ -7092,6 +7100,16 @@
     }
   },
   "recentGlobalFeed": [
+    {
+      "id": "lc-1796864113",
+      "platform": "leetcode",
+      "title": "Replace Elements in an Array",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/replace-elements-in-an-array/",
+      "solvedAt": "2026-12-10T00:55:13.000Z"
+    },
     {
       "id": "cf-401004616",
       "platform": "codeforces",

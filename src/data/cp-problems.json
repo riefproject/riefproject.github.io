@@ -1,7 +1,17 @@
 {
-  "lastUpdated": "2026-12-10T12:50:35.513Z",
-  "totalProblems": 829,
+  "lastUpdated": "2026-12-11T08:51:05.167Z",
+  "totalProblems": 830,
   "problems": [
+    {
+      "id": "lc-1796864113",
+      "platform": "leetcode",
+      "title": "Replace Elements in an Array",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/replace-elements-in-an-array/",
+      "solvedAt": "2026-12-10T00:55:13.000Z"
+    },
     {
       "id": "cf-401004616",
       "platform": "codeforces",

@@ -1,7 +1,17 @@
 {
-  "lastUpdated": "2026-12-12T05:01:52.746Z",
-  "totalProblems": 830,
+  "lastUpdated": "2026-12-12T21:30:32.741Z",
+  "totalProblems": 831,
   "problems": [
+    {
+      "id": "lc-1797056351",
+      "platform": "leetcode",
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+      "solvedAt": "2026-12-12T06:19:11.000Z"
+    },
     {
       "id": "lc-1796864113",
       "platform": "leetcode",

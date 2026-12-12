@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-12T05:01:52.743Z",
+    "updatedAt": "2026-12-12T21:30:32.738Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,8 +9,8 @@
     }
   },
   "overview": {
-    "totalSolved": 890,
-    "totalSubmissions": 1851,
+    "totalSolved": 891,
+    "totalSubmissions": 1852,
     "activePlatformsCount": 4,
     "heatmap": {
       "2026-12-02": {
@@ -50,8 +50,8 @@
         "ac": 7
       },
       "2026-11-15": {
-        "tries": 7,
-        "ac": 6
+        "tries": 6,
+        "ac": 5
       },
       "2026-11-13": {
         "tries": 3,
@@ -520,6 +520,10 @@
       "2024-10-29": {
         "tries": 17,
         "ac": 10
+      },
+      "2026-12-12": {
+        "tries": 1,
+        "ac": 1
       },
       "2026-12-10": {
         "tries": 1,
@@ -6390,12 +6394,16 @@
     "leetcode": {
       "handle": "fsaree",
       "url": "https://leetcode.com/u/fsaree",
-      "ranking": 1102088,
-      "totalSolved": 164,
+      "ranking": 1096458,
+      "totalSolved": 165,
       "easySolved": 66,
-      "mediumSolved": 77,
+      "mediumSolved": 78,
       "hardSolved": 21,
       "dailyCalendar": {
+        "2026-12-12": {
+          "tries": 1,
+          "ac": 1
+        },
         "2026-12-10": {
           "tries": 1,
           "ac": 1
@@ -6461,11 +6469,21 @@
           "ac": 1
         },
         "2026-11-15": {
-          "tries": 3,
-          "ac": 3
+          "tries": 2,
+          "ac": 2
         }
       },
       "recentSolved": [
+        {
+          "id": "lc-1797056351",
+          "platform": "leetcode",
+          "title": "Maximum Product of Three Elements After One Replacement",
+          "category": "Array",
+          "language": "C++20",
+          "difficulty": "Medium",
+          "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+          "solvedAt": "2026-12-12T06:19:11.000Z"
+        },
         {
           "id": "lc-1796864113",
           "platform": "leetcode",
@@ -6655,16 +6673,6 @@
           "difficulty": "Hard",
           "url": "https://leetcode.com/problems/n-queens-ii/",
           "solvedAt": "2026-11-15T09:12:03.000Z"
-        },
-        {
-          "id": "lc-1794733810",
-          "platform": "leetcode",
-          "title": "N-Queens",
-          "category": "Array",
-          "language": "C++20",
-          "difficulty": "Hard",
-          "url": "https://leetcode.com/problems/n-queens/",
-          "solvedAt": "2026-11-15T09:10:10.000Z"
         }
       ]
     },
@@ -7100,6 +7108,16 @@
     }
   },
   "recentGlobalFeed": [
+    {
+      "id": "lc-1797056351",
+      "platform": "leetcode",
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "category": "Array",
+      "language": "C++20",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+      "solvedAt": "2026-12-12T06:19:11.000Z"
+    },
     {
       "id": "lc-1796864113",
       "platform": "leetcode",

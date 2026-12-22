@@ -1,12 +1,12 @@
 {
   "meta": {
-    "updatedAt": "2026-12-21T14:08:50.174Z",
+    "updatedAt": "2026-12-22T00:00:16.573Z",
     "source": "scheduled-crawl"
   },
   "overview": {
     "totalContributions": 910,
     "lastYearContributions": 376,
-    "currentStreak": 3,
+    "currentStreak": 0,
     "longestStreak": 13,
     "heatmap": {
       "2026-01-01": 0,
@@ -1115,14 +1115,14 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-21T14:08:49.324Z",
+        "updatedAt": "2026-12-22T00:00:15.846Z",
         "username": "riefproject",
         "source": "github-public-api"
       },
       "overview": {
         "totalContributions": 910,
         "lastYearContributions": 376,
-        "currentStreak": 3,
+        "currentStreak": 0,
         "longestStreak": 13,
         "heatmap": {
           "2026-01-01": {

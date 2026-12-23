@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-23T04:41:48.864Z",
+    "updatedAt": "2026-12-23T13:03:10.698Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -9,10 +9,14 @@
     }
   },
   "overview": {
-    "totalSolved": 891,
+    "totalSolved": 903,
     "totalSubmissions": 1852,
     "activePlatformsCount": 4,
     "heatmap": {
+      "2026-12-23": {
+        "tries": 16,
+        "ac": 10
+      },
       "2026-12-02": {
         "tries": 7,
         "ac": 5
@@ -54,8 +58,8 @@
         "ac": 5
       },
       "2026-11-13": {
-        "tries": 3,
-        "ac": 2
+        "tries": 2,
+        "ac": 1
       },
       "2026-11-11": {
         "tries": 1,
@@ -162,7 +166,7 @@
         "ac": 5
       },
       "2026-09-21": {
-        "tries": 23,
+        "tries": 24,
         "ac": 13
       },
       "2026-09-19": {
@@ -306,7 +310,7 @@
         "ac": 3
       },
       "2026-06-02": {
-        "tries": 18,
+        "tries": 17,
         "ac": 5
       },
       "2026-05-25": {
@@ -394,7 +398,7 @@
         "ac": 1
       },
       "2025-12-02": {
-        "tries": 22,
+        "tries": 23,
         "ac": 6
       },
       "2025-12-01": {
@@ -414,12 +418,12 @@
         "ac": 7
       },
       "2025-11-25": {
-        "tries": 23,
+        "tries": 22,
         "ac": 7
       },
       "2025-11-24": {
-        "tries": 100,
-        "ac": 48
+        "tries": 85,
+        "ac": 40
       },
       "2026-12-08": {
         "tries": 3,
@@ -680,9 +684,9 @@
       "handle": "aycaaa",
       "url": "https://tlx.toki.id/profiles/aycaaa",
       "totalSubmissions": 1000,
-      "totalSolved": 503,
-      "uniqueProblemsSolved": 433,
-      "totalAcSubmissions": 496,
+      "totalSolved": 515,
+      "uniqueProblemsSolved": 434,
+      "totalAcSubmissions": 506,
       "languages": {
         "Cpp20": 964,
         "Pascal": 18,
@@ -692,6 +696,10 @@
         "Rust2021": 3
       },
       "dailyCalendar": {
+        "2026-12-23": {
+          "tries": 16,
+          "ac": 10
+        },
         "2026-12-02": {
           "tries": 6,
           "ac": 4
@@ -733,8 +741,8 @@
           "ac": 3
         },
         "2026-11-13": {
-          "tries": 3,
-          "ac": 2
+          "tries": 2,
+          "ac": 1
         },
         "2026-11-11": {
           "tries": 1,
@@ -841,7 +849,7 @@
           "ac": 5
         },
         "2026-09-21": {
-          "tries": 23,
+          "tries": 24,
           "ac": 13
         },
         "2026-09-19": {
@@ -985,7 +993,7 @@
           "ac": 3
         },
         "2026-06-02": {
-          "tries": 18,
+          "tries": 17,
           "ac": 5
         },
         "2026-05-25": {
@@ -1073,7 +1081,7 @@
           "ac": 1
         },
         "2025-12-02": {
-          "tries": 22,
+          "tries": 23,
           "ac": 6
         },
         "2025-12-01": {
@@ -1093,15 +1101,105 @@
           "ac": 7
         },
         "2025-11-25": {
-          "tries": 23,
+          "tries": 22,
           "ac": 7
         },
         "2025-11-24": {
-          "tries": 100,
-          "ac": 48
+          "tries": 85,
+          "ac": 40
         }
       },
       "recentSolved": [
+        {
+          "id": "tlx-6402091",
+          "platform": "tlx",
+          "title": "Cari Kecocokan",
+          "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402091",
+          "solvedAt": "2026-12-23T10:12:21.840Z"
+        },
+        {
+          "id": "tlx-6402078",
+          "platform": "tlx",
+          "title": "Botol Kemasan",
+          "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402078",
+          "solvedAt": "2026-12-23T10:07:11.934Z"
+        },
+        {
+          "id": "tlx-6402061",
+          "platform": "tlx",
+          "title": "Artefak Kuno",
+          "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402061",
+          "solvedAt": "2026-12-23T10:02:17.333Z"
+        },
+        {
+          "id": "tlx-6402050",
+          "platform": "tlx",
+          "title": "Buka Tutup Gerbang",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402050",
+          "solvedAt": "2026-12-23T09:57:55.673Z"
+        },
+        {
+          "id": "tlx-6402041",
+          "platform": "tlx",
+          "title": "Optimalisasi Paket Data",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402041",
+          "solvedAt": "2026-12-23T09:54:07.184Z"
+        },
+        {
+          "id": "tlx-6402033",
+          "platform": "tlx",
+          "title": "Nyalin Kode Teman",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6402033",
+          "solvedAt": "2026-12-23T09:49:20.485Z"
+        },
+        {
+          "id": "tlx-6401946",
+          "platform": "tlx",
+          "title": "Kapasitas Perahu Karet",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6401946",
+          "solvedAt": "2026-12-23T09:13:53.128Z"
+        },
+        {
+          "id": "tlx-6401939",
+          "platform": "tlx",
+          "title": "Ini Permainan Prima",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6401939",
+          "solvedAt": "2026-12-23T09:07:35.840Z"
+        },
+        {
+          "id": "tlx-6401927",
+          "platform": "tlx",
+          "title": "Hindari Dead Code",
+          "category": "GEMASTIK 2026 - Final Pemrograman",
+          "language": "Cpp20",
+          "difficulty": "-",
+          "url": "https://tlx.toki.id/submissions/6401927",
+          "solvedAt": "2026-12-23T09:00:53.497Z"
+        },
         {
           "id": "tlx-6353152",
           "platform": "tlx",
@@ -5243,16 +5341,6 @@
           "solvedAt": "2025-11-24T15:46:54.665Z"
         },
         {
-          "id": "tlx-4650590",
-          "platform": "tlx",
-          "title": "Perkenalan Larik (Array)",
-          "category": "Larik (Array)",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4650590",
-          "solvedAt": "2025-11-24T15:46:02.359Z"
-        },
-        {
           "id": "tlx-4650587",
           "platform": "tlx",
           "title": "Toko Kandang",
@@ -5361,76 +5449,6 @@
           "difficulty": "-",
           "url": "https://tlx.toki.id/submissions/4649931",
           "solvedAt": "2025-11-24T08:07:33.272Z"
-        },
-        {
-          "id": "tlx-4649908",
-          "platform": "tlx",
-          "title": "Membeli Kandang IV",
-          "category": "Perulangan",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649908",
-          "solvedAt": "2025-11-24T07:59:48.134Z"
-        },
-        {
-          "id": "tlx-4649901",
-          "platform": "tlx",
-          "title": "Membeli Kandang III",
-          "category": "Perulangan",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649901",
-          "solvedAt": "2025-11-24T07:58:39.285Z"
-        },
-        {
-          "id": "tlx-4649898",
-          "platform": "tlx",
-          "title": "Membeli Kandang II",
-          "category": "Perulangan",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649898",
-          "solvedAt": "2025-11-24T07:57:26.767Z"
-        },
-        {
-          "id": "tlx-4649895",
-          "platform": "tlx",
-          "title": "Perkenalan While",
-          "category": "Perulangan",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649895",
-          "solvedAt": "2025-11-24T07:55:45.352Z"
-        },
-        {
-          "id": "tlx-4649892",
-          "platform": "tlx",
-          "title": "Membeli Kandang",
-          "category": "Perulangan",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649892",
-          "solvedAt": "2025-11-24T07:54:59.503Z"
-        },
-        {
-          "id": "tlx-4649879",
-          "platform": "tlx",
-          "title": "Jual-Beli Bebek",
-          "category": "Variabel dan Tipe Data",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649879",
-          "solvedAt": "2025-11-24T07:52:13.102Z"
-        },
-        {
-          "id": "tlx-4649872",
-          "platform": "tlx",
-          "title": "Perkenalan Tipe Data String",
-          "category": "Variabel dan Tipe Data",
-          "language": "Cpp20",
-          "difficulty": "-",
-          "url": "https://tlx.toki.id/submissions/4649872",
-          "solvedAt": "2025-11-24T07:50:03.508Z"
         }
       ]
     },
@@ -7108,6 +7126,96 @@
     }
   },
   "recentGlobalFeed": [
+    {
+      "id": "tlx-6402091",
+      "platform": "tlx",
+      "title": "Cari Kecocokan",
+      "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402091",
+      "solvedAt": "2026-12-23T10:12:21.840Z"
+    },
+    {
+      "id": "tlx-6402078",
+      "platform": "tlx",
+      "title": "Botol Kemasan",
+      "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402078",
+      "solvedAt": "2026-12-23T10:07:11.934Z"
+    },
+    {
+      "id": "tlx-6402061",
+      "platform": "tlx",
+      "title": "Artefak Kuno",
+      "category": "GEMASTIK 2026 - Penyisihan Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402061",
+      "solvedAt": "2026-12-23T10:02:17.333Z"
+    },
+    {
+      "id": "tlx-6402050",
+      "platform": "tlx",
+      "title": "Buka Tutup Gerbang",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402050",
+      "solvedAt": "2026-12-23T09:57:55.673Z"
+    },
+    {
+      "id": "tlx-6402041",
+      "platform": "tlx",
+      "title": "Optimalisasi Paket Data",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402041",
+      "solvedAt": "2026-12-23T09:54:07.184Z"
+    },
+    {
+      "id": "tlx-6402033",
+      "platform": "tlx",
+      "title": "Nyalin Kode Teman",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6402033",
+      "solvedAt": "2026-12-23T09:49:20.485Z"
+    },
+    {
+      "id": "tlx-6401946",
+      "platform": "tlx",
+      "title": "Kapasitas Perahu Karet",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6401946",
+      "solvedAt": "2026-12-23T09:13:53.128Z"
+    },
+    {
+      "id": "tlx-6401939",
+      "platform": "tlx",
+      "title": "Ini Permainan Prima",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6401939",
+      "solvedAt": "2026-12-23T09:07:35.840Z"
+    },
+    {
+      "id": "tlx-6401927",
+      "platform": "tlx",
+      "title": "Hindari Dead Code",
+      "category": "GEMASTIK 2026 - Final Pemrograman",
+      "language": "Cpp20",
+      "difficulty": "-",
+      "url": "https://tlx.toki.id/submissions/6401927",
+      "solvedAt": "2026-12-23T09:00:53.497Z"
+    },
     {
       "id": "lc-1797056351",
       "platform": "leetcode",

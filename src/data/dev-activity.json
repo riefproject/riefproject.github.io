@@ -1,12 +1,12 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24T22:28:07.920Z",
+    "updatedAt": "2026-12-25T04:31:47.351Z",
     "source": "scheduled-crawl"
   },
   "overview": {
-    "totalContributions": 920,
-    "lastYearContributions": 381,
-    "currentStreak": 2,
+    "totalContributions": 923,
+    "lastYearContributions": 385,
+    "currentStreak": 3,
     "longestStreak": 13,
     "heatmap": {
       "2026-01-01": 0,
@@ -367,7 +367,7 @@
       "2026-12-22": 0,
       "2026-12-23": 1,
       "2026-12-24": 4,
-      "2026-12-25": 5,
+      "2026-12-25": 8,
       "2026-12-26": 0,
       "2026-12-27": 0,
       "2026-12-28": 0,
@@ -1109,20 +1109,20 @@
     "yearlyTotal": {
       "2024": 59,
       "2025": 505,
-      "2026": 356
+      "2026": 359
     }
   },
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-24T22:28:07.259Z",
+        "updatedAt": "2026-12-25T04:31:46.576Z",
         "username": "riefproject",
         "source": "github-public-api"
       },
       "overview": {
-        "totalContributions": 920,
-        "lastYearContributions": 381,
-        "currentStreak": 2,
+        "totalContributions": 923,
+        "lastYearContributions": 385,
+        "currentStreak": 3,
         "longestStreak": 13,
         "heatmap": {
           "2026-01-01": {
@@ -2558,8 +2558,8 @@
             "level": 2
           },
           "2026-12-25": {
-            "count": 5,
-            "level": 2
+            "count": 8,
+            "level": 3
           },
           "2026-12-26": {
             "count": 0,
@@ -5513,7 +5513,7 @@
         "yearlyTotal": {
           "2024": 59,
           "2025": 505,
-          "2026": 356
+          "2026": 359
         }
       },
       "user": {
@@ -5531,7 +5531,58 @@
         "publicGists": 1,
         "createdAt": "2024-06-23T18:12:47Z"
       },
-      "languages": [],
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 4742729,
+          "percentage": 32.6
+        },
+        {
+          "name": "C",
+          "bytes": 3630085,
+          "percentage": 25
+        },
+        {
+          "name": "Python",
+          "bytes": 1183253,
+          "percentage": 8.1
+        },
+        {
+          "name": "Dart",
+          "bytes": 1087627,
+          "percentage": 7.5
+        },
+        {
+          "name": "Vue",
+          "bytes": 1023118,
+          "percentage": 7
+        },
+        {
+          "name": "PHP",
+          "bytes": 663892,
+          "percentage": 4.6
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 388807,
+          "percentage": 2.7
+        },
+        {
+          "name": "Rust",
+          "bytes": 302555,
+          "percentage": 2.1
+        },
+        {
+          "name": "Java",
+          "bytes": 276432,
+          "percentage": 1.9
+        },
+        {
+          "name": "Blade",
+          "bytes": 263159,
+          "percentage": 1.8
+        }
+      ],
       "topRepos": [
         {
           "name": "21IF1001-DasarDasarPemrograman",

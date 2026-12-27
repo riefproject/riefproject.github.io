@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T12:37:31.371Z",
+    "updatedAt": "2026-12-27T21:51:34.570Z",
     "source": "scheduled-crawl"
   },
   "overview": {
@@ -1115,7 +1115,7 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2026-12-27T12:37:30.669Z",
+        "updatedAt": "2026-12-27T21:51:33.879Z",
         "username": "riefproject",
         "source": "github-public-api"
       },
@@ -5531,7 +5531,58 @@
         "publicGists": 1,
         "createdAt": "2024-06-23T18:12:47Z"
       },
-      "languages": [],
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 4742729,
+          "percentage": 31.6
+        },
+        {
+          "name": "C",
+          "bytes": 3630085,
+          "percentage": 24.2
+        },
+        {
+          "name": "Python",
+          "bytes": 1629288,
+          "percentage": 10.9
+        },
+        {
+          "name": "Dart",
+          "bytes": 1087627,
+          "percentage": 7.3
+        },
+        {
+          "name": "Vue",
+          "bytes": 1023118,
+          "percentage": 6.8
+        },
+        {
+          "name": "PHP",
+          "bytes": 663892,
+          "percentage": 4.4
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 391085,
+          "percentage": 2.6
+        },
+        {
+          "name": "Rust",
+          "bytes": 311966,
+          "percentage": 2.1
+        },
+        {
+          "name": "Java",
+          "bytes": 276432,
+          "percentage": 1.8
+        },
+        {
+          "name": "Blade",
+          "bytes": 263159,
+          "percentage": 1.8
+        }
+      ],
       "topRepos": [
         {
           "name": "21IF1001-DasarDasarPemrograman",

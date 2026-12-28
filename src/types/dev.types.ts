@@ -21,6 +21,7 @@ export interface GitRepo {
   language?: string
   stars?: number
   forks?: number
+  private?: boolean
 }
 
 export interface GitLanguage {

@@ -79,7 +79,10 @@
           class="repo-card">
           <div class="repo-top">
             <h4 class="repo-name">{{ repo.name }}</h4>
-            <span class="repo-star">★ {{ repo.stars }}</span>
+            <span class="repo-badges">
+              <span v-if="repo.private" class="repo-private">{{ copy.privateRepo }}</span>
+              <span class="repo-star">★ {{ repo.stars }}</span>
+            </span>
           </div>
           <p v-if="repo.description" class="repo-desc">{{ repo.description }}</p>
           <div class="repo-meta">
@@ -122,19 +125,20 @@ const copy = computed(() => {
     contributions: id ? 'kontribusi' : 'contributions',
     contributionCalendar: id ? 'Kalender Kontribusi' : 'Contribution Calendar',
     languagesTitle: id ? 'Bahasa Pemrograman' : 'Most Used Languages',
-    languagesSubtitle:
-      id ? 'Berdasarkan ukuran bytes repo publik' : 'Based on public repository byte sizes',
+    languagesSubtitle: id ? 'Berdasarkan ukuran bytes repo' : 'Based on repository byte sizes',
     topRepositories: id ? 'Repo Teratas' : 'Top Repositories',
-    sortedByStars: id ? 'Diurutkan berdasarkan bintang' : 'Sorted by stars',
+    sortedByStars:
+      id ? 'Publik berdasar bintang · privat terbaru' : 'Public by stars · private by recent',
+    privateRepo: id ? 'Privat' : 'Private',
     totalContributions: id ? 'Total Kontribusi' : 'Total Contributions',
     allRecordedYears: id ? 'Semua tahun tercatat' : 'All recorded years',
     currentStreak: id ? 'Streak Saat Ini' : 'Current Streak',
     daysUnit: id ? ' hari' : ' days',
     longest: id ? 'Terpanjang' : 'Longest',
     pullRequests: id ? 'PR Dibuka' : 'Pull Requests',
-    publicRepositories: id ? 'Repo publik' : 'Public repositories',
+    trackedRepositories: id ? 'Repo yang dipantau' : 'Tracked repositories',
     topLanguage: id ? 'Bahasa Utama' : 'Top Language',
-    topLanguageHelper: id ? 'Berdasarkan bytes repo publik' : 'By public repo bytes',
+    topLanguageHelper: id ? 'Berdasarkan bytes repo' : 'By repo bytes',
   }
 })
 
@@ -160,7 +164,7 @@ const stats = computed<StatItem[]>(() => {
       value: github?.prStats?.total || 0,
       unit: ` (${github?.prStats?.merged || 0} merged)`,
       variant: 'purple',
-      helper: copy.value.publicRepositories,
+      helper: copy.value.trackedRepositories,
     },
     {
       label: copy.value.topLanguage,

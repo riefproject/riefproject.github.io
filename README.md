@@ -82,6 +82,24 @@ The Keystatic admin is available in development only; it is not part of the prod
 3. Runs data validation and a production build.
 4. Commits the updated JSON only when everything passes.
 
+### Optional GitHub private metrics
+
+Public GitHub data works without configuration. To include private activity, add these repository
+secrets in **Settings → Secrets and variables → Actions** (never commit tokens; local `.env` is
+gitignored):
+
+- `GH_ACTIVITY_TOKEN` — classic PAT with only `read:user`. Enable **Include private contributions on
+  my profile** in GitHub profile settings. Powers private contribution totals, streaks, and the
+  heatmap (aggregate only, no private repo details from GraphQL).
+- `GH_REPOS_TOKEN` — fine-grained PAT limited to selected repositories with read-only `Contents`,
+  `Issues`, and `Pull requests` permissions (plus implicit `Metadata`). Powers private repository
+  languages, recent private repos, and PR/issue counts.
+
+If a token is missing, expired, or revoked, the crawler falls back to public data or the previous
+snapshot. Because `src/data/dev-activity.json` is committed and deployed publicly, private
+repository names, URLs, descriptions, and language totals selected for `GH_REPOS_TOKEN` become
+public output; scope that token only to repositories you intentionally want to show.
+
 `CP_FALLBACK` intentionally reads the small `cp-fallback.json` file rather than the full CP snapshot,
 so client components do not pull the entire dataset into their bundles.
 

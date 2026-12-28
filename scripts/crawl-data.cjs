@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Scheduled data crawler — replaces the runtime Netlify functions.
-// Crawls GitHub (public), GitLab (token via env) and CP platforms, then writes
-// the merged payloads that the site reads at build time:
+// Crawls GitHub (optional least-privilege tokens for private metrics), GitLab
+// (token via env) and CP platforms, then writes the merged payloads that the
+// site reads at build time:
 //   src/data/dev-activity.json
 //   src/data/cp-data.json
 // Runs standalone with plain Node 18+ (global fetch) — no dependencies.
@@ -82,42 +83,78 @@ async function writeJson(file, payload) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. GitHub activity (public APIs, no token)
+// 1. GitHub activity (public APIs + optional least-privilege tokens)
+//    GH_ACTIVITY_TOKEN: classic PAT, read:user only (Level 1 private contributions)
+//    GH_REPOS_TOKEN: fine-grained PAT, read-only selected repos (Level 2 metrics)
 // ---------------------------------------------------------------------------
 const GH_USERNAME = 'riefproject'
 const GITHUB_API = 'https://api.github.com'
+const GITHUB_GRAPHQL_API = `${GITHUB_API}/graphql`
 const CONTRIB_API = 'https://github-contributions-api.jogruber.de/v4'
+const GH_ACTIVITY_TOKEN = (process.env.GH_ACTIVITY_TOKEN || '').trim()
+const GH_REPOS_TOKEN = (process.env.GH_REPOS_TOKEN || '').trim()
 
-async function ghFetchJson(url, init) {
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'portfolio-dev-activity',
-      Accept: 'application/vnd.github+json',
-      ...((init && init.headers) || {}),
-    },
-    ...(init || {}),
-  })
-  if (!res.ok) throw new Error(`GitHub API responded with ${res.status} for ${url}`)
+async function ghFetchJson(url, token, init = {}) {
+  const headers = {
+    'User-Agent': 'portfolio-dev-activity',
+    Accept: 'application/vnd.github+json',
+    ...((init && init.headers) || {}),
+  }
+  if (token) {
+    if (!url.startsWith(`${GITHUB_API}/`)) {
+      throw new Error('Refusing to send a GitHub token to a non-GitHub URL')
+    }
+    headers.Authorization = `Bearer ${token}`
+  }
+  const res = await fetch(url, { ...(init || {}), headers })
+  if (!res.ok) {
+    const pathname = new URL(url).pathname
+    throw new Error(`GitHub API responded with ${res.status} for ${pathname}`)
+  }
   return res.json()
 }
 
-async function ghContributions(username) {
-  const data = await ghFetchJson(`${CONTRIB_API}/${username}`)
-  const contributions = Array.isArray(data && data.contributions) ? data.contributions : []
+const GH_CONTRIBUTIONS_QUERY = `
+  query Contributions($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
+      }
+    }
+  }
+`
 
+const GH_LEVEL_THRESHOLDS = [2, 6, 14]
+
+function ghContributionLevel(count) {
+  if (count <= 0) return 0
+  const index = GH_LEVEL_THRESHOLDS.findIndex((max) => count <= max)
+  return index === -1 ? 4 : index + 1
+}
+
+function ghSummarizeContributions(contributions) {
   const heatmap = {}
+  const yearlyTotal = {}
   let total = 0
+
   contributions.forEach((c) => {
+    if (!c || !c.date) return
     const count = Number(c.count) || 0
-    const level = Number(c.level) || 0
-    heatmap[c.date] = { count, level }
+    heatmap[c.date] = { count, level: ghContributionLevel(count) }
+    yearlyTotal[c.date.slice(0, 4)] = (yearlyTotal[c.date.slice(0, 4)] || 0) + count
     total += count
   })
 
-  const yearlyTotal = (data && data.total) || {}
-
   const sortedDates = contributions
-    .filter((c) => (Number(c.count) || 0) > 0)
+    .filter((c) => c && c.date && (Number(c.count) || 0) > 0)
     .map((c) => c.date)
     .sort()
 
@@ -158,6 +195,7 @@ async function ghContributions(username) {
   cutoff.setUTCDate(cutoff.getUTCDate() - 364)
   let lastYear = 0
   contributions.forEach((c) => {
+    if (!c || !c.date) return
     const cd = new Date(c.date + 'T00:00:00Z')
     if (cd >= cutoff && cd <= today) lastYear += Number(c.count) || 0
   })
@@ -165,8 +203,71 @@ async function ghContributions(username) {
   return { heatmap, yearlyTotal, totalContributions: total, currentStreak, longestStreak, lastYear }
 }
 
+async function ghGraphqlContributions(username, token, createdAt) {
+  const now = new Date()
+  const created = createdAt ? new Date(createdAt) : now
+  const startYear = Math.max(2008, created.getUTCFullYear())
+  const endYear = now.getUTCFullYear()
+  const contributions = []
+  const seenDates = new Set()
+
+  for (let year = startYear; year <= endYear; year += 1) {
+    const yearStart = new Date(Date.UTC(year, 0, 1))
+    const yearEnd = new Date(Date.UTC(year, 11, 31, 23, 59, 59))
+    const from = year === startYear && created > yearStart ? created : yearStart
+    const to = year === endYear && now < yearEnd ? now : yearEnd
+    if (to < from) continue
+
+    const data = await ghFetchJson(GITHUB_GRAPHQL_API, token, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: GH_CONTRIBUTIONS_QUERY,
+        variables: { login: username, from: from.toISOString(), to: to.toISOString() },
+      }),
+    })
+    if (Array.isArray(data?.errors) && data.errors.length > 0) {
+      throw new Error(`GitHub GraphQL returned ${data.errors.length} error(s) for ${year}`)
+    }
+
+    const collection = data?.data?.user?.contributionsCollection
+    const weeks = collection?.contributionCalendar?.weeks
+    if (!Array.isArray(weeks)) {
+      throw new Error(`GitHub GraphQL response missing contributions for ${year}`)
+    }
+    weeks.forEach((week) => {
+      ;(week.contributionDays || []).forEach((day) => {
+        if (!day || !day.date || seenDates.has(day.date)) return
+        seenDates.add(day.date)
+        contributions.push({ date: day.date, count: Number(day.contributionCount) || 0 })
+      })
+    })
+  }
+
+  return ghSummarizeContributions(contributions)
+}
+
+async function ghPublicContributions(username) {
+  const data = await ghFetchJson(`${CONTRIB_API}/${username}`, null)
+  const contributions = Array.isArray(data && data.contributions) ? data.contributions : []
+  return ghSummarizeContributions(contributions)
+}
+
+async function ghContributions(username, createdAt) {
+  if (GH_ACTIVITY_TOKEN) {
+    try {
+      const summary = await ghGraphqlContributions(username, GH_ACTIVITY_TOKEN, createdAt)
+      return { ...summary, source: 'github-graphql' }
+    } catch (err) {
+      console.warn(`  [github] GraphQL contributions unavailable (${err.message}) — using public fallback`)
+    }
+  }
+  const summary = await ghPublicContributions(username)
+  return { ...summary, source: 'github-public-api' }
+}
+
 async function ghUser(username) {
-  const u = await ghFetchJson(`${GITHUB_API}/users/${username}`)
+  const u = await ghFetchJson(`${GITHUB_API}/users/${username}`, null)
   return {
     login: u.login,
     name: u.name || u.login,
@@ -184,11 +285,11 @@ async function ghUser(username) {
   }
 }
 
-async function ghRepos(username) {
+async function ghPublicRepos(username) {
   const repos = []
   let page = 1
   while (true) {
-    const pageData = await ghFetchJson(`${GITHUB_API}/users/${username}/repos?per_page=100&page=${page}&sort=updated`)
+    const pageData = await ghFetchJson(`${GITHUB_API}/users/${username}/repos?per_page=100&page=${page}&sort=updated`, null)
     if (!Array.isArray(pageData) || pageData.length === 0) break
     repos.push(...pageData)
     if (pageData.length < 100) break
@@ -198,13 +299,57 @@ async function ghRepos(username) {
   return repos
 }
 
+async function ghPrivateRepos() {
+  if (!GH_REPOS_TOKEN) return []
+  const repos = []
+  let page = 1
+  while (true) {
+    const pageData = await ghFetchJson(
+      `${GITHUB_API}/user/repos?visibility=private&affiliation=owner,organization_member,collaborator&per_page=100&sort=updated&page=${page}`,
+      GH_REPOS_TOKEN
+    )
+    if (!Array.isArray(pageData) || pageData.length === 0) break
+    repos.push(...pageData.filter((repo) => repo && repo.private === true))
+    if (pageData.length < 100) break
+    page += 1
+    if (page > 5) break
+  }
+  return repos
+}
+
+async function ghRepos(username) {
+  const publicRepos = await ghPublicRepos(username)
+  if (!GH_REPOS_TOKEN) return publicRepos
+  try {
+    const privateRepos = await ghPrivateRepos()
+    const seen = new Set(publicRepos.map((repo) => repo.id || repo.full_name))
+    const merged = [...publicRepos]
+    privateRepos.forEach((repo) => {
+      const key = repo.id || repo.full_name
+      if (!key || seen.has(key)) return
+      seen.add(key)
+      merged.push(repo)
+    })
+    if (privateRepos.length > 0) {
+      console.log(`  [github] included ${privateRepos.length} accessible private repo(s)`)
+    }
+    return merged
+  } catch (err) {
+    console.warn(`  [github] private repositories unavailable (${err.message}) — using public repositories only`)
+    return publicRepos
+  }
+}
+
 async function ghLanguages(repos) {
-  const source = repos.filter((r) => !r.fork).slice(0, 25)
+  const eligible = repos.filter((r) => !r.fork)
+  const source = [...eligible.filter((r) => r.private), ...eligible.filter((r) => !r.private)].slice(0, 25)
   const totals = {}
   const batchSize = 8
   for (let i = 0; i < source.length; i += batchSize) {
     const batch = source.slice(i, i + batchSize)
-    const results = await Promise.allSettled(batch.map(async (repo) => ghFetchJson(`${GITHUB_API}/repos/${repo.full_name}/languages`)))
+    const results = await Promise.allSettled(
+      batch.map(async (repo) => ghFetchJson(`${GITHUB_API}/repos/${repo.full_name}/languages`, repo.private ? GH_REPOS_TOKEN : null))
+    )
     results.forEach((res) => {
       if (res.status === 'fulfilled' && res.value) {
         Object.entries(res.value).forEach(([lang, bytes]) => {
@@ -225,57 +370,90 @@ async function ghLanguages(repos) {
     .slice(0, 10)
 }
 
-async function ghSearchCount(query) {
-  try {
-    const data = await ghFetchJson(`${GITHUB_API}/search/issues?q=${encodeURIComponent(query)}&per_page=1`)
+async function ghSearchCount(query, token) {
+  const attempt = async (authToken) => {
+    const data = await ghFetchJson(`${GITHUB_API}/search/issues?q=${encodeURIComponent(query)}&per_page=1`, authToken)
     return Number(data && data.total_count) || 0
+  }
+  try {
+    return await attempt(token)
   } catch {
-    return 0
+    if (token) {
+      try {
+        return await attempt(null)
+      } catch {
+        return null
+      }
+    }
+    return null
   }
 }
 
+function ghRepoActivityTime(repo) {
+  const date = repo && (repo.pushed_at || repo.updated_at)
+  const time = date ? Date.parse(date) : 0
+  return Number.isFinite(time) ? time : 0
+}
+
 function ghBuildTopRepos(repos) {
-  return repos
-    .filter((r) => !r.fork)
-    .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
-    .slice(0, 8)
-    .map((r) => ({
-      name: r.name,
-      fullName: r.full_name,
-      url: r.html_url,
-      description: r.description,
-      language: r.language,
-      stars: r.stargazers_count || 0,
-      forks: r.forks_count || 0,
-      updatedAt: r.updated_at,
-      archived: r.archived,
-      topics: r.topics || [],
-    }))
+  const eligible = repos.filter((r) => !r.fork)
+  const byStars = [...eligible].sort((a, b) => {
+    const starDiff = (b.stargazers_count || 0) - (a.stargazers_count || 0)
+    if (starDiff !== 0) return starDiff
+    return ghRepoActivityTime(b) - ghRepoActivityTime(a)
+  })
+  const privateRecent = eligible
+    .filter((r) => r.private)
+    .sort((a, b) => ghRepoActivityTime(b) - ghRepoActivityTime(a))
+    .slice(0, 2)
+  const publicPicks = byStars.filter((r) => !r.private).slice(0, 8 - privateRecent.length)
+  return [...publicPicks, ...privateRecent].map((r) => ({
+    name: r.name,
+    fullName: r.full_name,
+    url: r.html_url,
+    description: r.description,
+    language: r.language,
+    stars: r.stargazers_count || 0,
+    forks: r.forks_count || 0,
+    updatedAt: r.updated_at,
+    archived: r.archived,
+    private: Boolean(r.private),
+    topics: r.topics || [],
+  }))
 }
 
 async function crawlGithub(prevGithub = {}) {
-  const [contrib, user, repos] = await Promise.allSettled([ghContributions(GH_USERNAME), ghUser(GH_USERNAME), ghRepos(GH_USERNAME)])
-
-  const contributions =
-    contrib.status === 'fulfilled' ?
-      contrib.value
-    : prevGithub.overview || { heatmap: {}, yearlyTotal: {}, totalContributions: 0, currentStreak: 0, longestStreak: 0, lastYear: 0 }
-
   let userData = prevGithub.user || {
     login: GH_USERNAME,
     name: GH_USERNAME,
     avatarUrl: `https://avatars.githubusercontent.com/${GH_USERNAME}`,
     url: `https://github.com/${GH_USERNAME}`,
   }
-  if (user.status === 'fulfilled') userData = user.value
+  let createdAt = prevGithub.user?.createdAt
+  try {
+    userData = await ghUser(GH_USERNAME)
+    createdAt = userData.createdAt
+  } catch {
+    // Keep the previous profile snapshot when the public profile call fails.
+  }
+
+  const [contrib, repos] = await Promise.allSettled([ghContributions(GH_USERNAME, createdAt), ghRepos(GH_USERNAME)])
+
+  const contributions =
+    contrib.status === 'fulfilled' ?
+      contrib.value
+    : prevGithub.overview || { heatmap: {}, yearlyTotal: {}, totalContributions: 0, currentStreak: 0, longestStreak: 0, lastYear: 0 }
+  const contributionSource =
+    contrib.status === 'fulfilled' && contrib.value.source ? contrib.value.source : prevGithub.meta?.source || 'github-public-api'
 
   const repoList = repos.status === 'fulfilled' ? repos.value : []
+  const searchToken = GH_REPOS_TOKEN || null
 
   const [languages, prStats, mergedPrs, issueStats] = await Promise.allSettled([
     ghLanguages(repoList),
-    ghSearchCount(`author:${GH_USERNAME} type:pr`),
-    ghSearchCount(`author:${GH_USERNAME} type:pr is:merged`),
-    ghSearchCount(`author:${GH_USERNAME} type:issue`),
+    ghSearchCount(`author:${GH_USERNAME} type:pr`, searchToken),
+    ghSearchCount(`author:${GH_USERNAME} type:pr is:merged`, searchToken),
+    ghSearchCount(`author:${GH_USERNAME} type:issue`, searchToken),
   ])
 
   const fallbackTopRepos = Array.isArray(prevGithub.topRepos) && prevGithub.topRepos.length > 0 ? prevGithub.topRepos : []
@@ -283,9 +461,11 @@ async function crawlGithub(prevGithub = {}) {
   const topRepos = repos.status === 'fulfilled' && repoList.length > 0 ? ghBuildTopRepos(repoList) : fallbackTopRepos
 
   const fallbackLanguages = Array.isArray(prevGithub.languages) && prevGithub.languages.length > 0 ? prevGithub.languages : []
+  const languagesValue =
+    languages.status === 'fulfilled' && Array.isArray(languages.value) && languages.value.length > 0 ? languages.value : fallbackLanguages
 
   return {
-    meta: { updatedAt: nowIso(), username: GH_USERNAME, source: 'github-public-api' },
+    meta: { updatedAt: nowIso(), username: GH_USERNAME, source: contributionSource },
     overview: {
       totalContributions: contributions.totalContributions,
       lastYearContributions: contributions.lastYear ?? contributions.lastYearContributions ?? 0,
@@ -295,14 +475,14 @@ async function crawlGithub(prevGithub = {}) {
       yearlyTotal: contributions.yearlyTotal,
     },
     user: userData,
-    languages: languages.status === 'fulfilled' ? languages.value : fallbackLanguages,
+    languages: languagesValue,
     topRepos,
     prStats: {
-      total: prStats.status === 'fulfilled' ? prStats.value : prevGithub.prStats?.total || 0,
-      merged: mergedPrs.status === 'fulfilled' ? mergedPrs.value : prevGithub.prStats?.merged || 0,
+      total: prStats.status === 'fulfilled' && prStats.value !== null ? prStats.value : prevGithub.prStats?.total || 0,
+      merged: mergedPrs.status === 'fulfilled' && mergedPrs.value !== null ? mergedPrs.value : prevGithub.prStats?.merged || 0,
     },
     issueStats: {
-      total: issueStats.status === 'fulfilled' ? issueStats.value : prevGithub.issueStats?.total || 0,
+      total: issueStats.status === 'fulfilled' && issueStats.value !== null ? issueStats.value : prevGithub.issueStats?.total || 0,
     },
   }
 }

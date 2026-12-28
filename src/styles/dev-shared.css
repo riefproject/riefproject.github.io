@@ -289,6 +289,20 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.repo-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.repo-private {
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: var(--chip-bg);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
 .repo-star {
   font-size: var(--type-sm);
   font-weight: 700;

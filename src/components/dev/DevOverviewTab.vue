@@ -87,7 +87,7 @@ const copy = computed(() => {
     activeStreakHelper: id ? 'Hari berturut-turut aktif' : 'Consecutive active days',
     prMerged: id ? 'PR / MR Selesai' : 'PR / MR Merged',
     topLanguage: id ? 'Bahasa Utama' : 'Top Language',
-    topLanguageHelper: id ? 'Berdasarkan bytes repo publik' : 'By public repo bytes',
+    topLanguageHelper: id ? 'Berdasarkan bytes repo' : 'By repo bytes',
     heatmapTitle: id ? 'Aktivitas Pengembangan' : 'Development Activity',
     contributions: id ? 'kontribusi' : 'contributions',
     events: id ? 'event' : 'events',

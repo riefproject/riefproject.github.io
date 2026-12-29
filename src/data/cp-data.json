@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-28T15:30:31.293Z",
+    "updatedAt": "2026-12-29T01:28:07.400Z",
     "handles": {
       "tlx": "aycaaa",
       "codeforces": "feeera",
@@ -5488,15 +5488,15 @@
         "*special": 1
       },
       "ratingDistribution": {
-        "800": 28,
+        "800": 30,
         "900": 1,
         "1000": 5,
         "1100": 2,
-        "1200": 1,
+        "1200": 2,
         "1400": 1,
         "1500": 1,
         "1600": 1,
-        "1700": 1,
+        "1700": 2,
         "1800": 1,
         "2100": 1,
         "2200": 1,
@@ -5653,7 +5653,7 @@
           "title": "Drama (2294D)",
           "category": "bitmasks",
           "language": "C++23 (GCC 14-64, msys2)",
-          "difficulty": "800",
+          "difficulty": "1700",
           "url": "https://codeforces.com/contest/2294/problem/D",
           "solvedAt": "2026-12-05T16:24:50.000Z"
         },
@@ -5663,7 +5663,7 @@
           "title": "Double Split Experiment (2294C)",
           "category": "brute force",
           "language": "C++23 (GCC 14-64, msys2)",
-          "difficulty": "800",
+          "difficulty": "1200",
           "url": "https://codeforces.com/contest/2294/problem/C",
           "solvedAt": "2026-12-05T15:49:28.000Z"
         },
@@ -7242,7 +7242,7 @@
       "title": "Drama (2294D)",
       "category": "bitmasks",
       "language": "C++23 (GCC 14-64, msys2)",
-      "difficulty": "800",
+      "difficulty": "1700",
       "url": "https://codeforces.com/contest/2294/problem/D",
       "solvedAt": "2026-12-05T16:24:50.000Z"
     },
@@ -7252,7 +7252,7 @@
       "title": "Double Split Experiment (2294C)",
       "category": "brute force",
       "language": "C++23 (GCC 14-64, msys2)",
-      "difficulty": "800",
+      "difficulty": "1200",
       "url": "https://codeforces.com/contest/2294/problem/C",
       "solvedAt": "2026-12-05T15:49:28.000Z"
     },

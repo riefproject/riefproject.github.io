@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T13:51:37.183Z",
+  "lastUpdated": "2026-12-31T23:07:24.516Z",
   "totalProblems": 840,
   "problems": [
     {
@@ -118,7 +118,7 @@
       "title": "Drama (2294D)",
       "category": "bitmasks",
       "language": "C++23 (GCC 14-64, msys2)",
-      "difficulty": "1700",
+      "difficulty": "1800",
       "url": "https://codeforces.com/contest/2294/problem/D",
       "solvedAt": "2026-12-05T16:24:50.000Z"
     },
@@ -3738,7 +3738,7 @@
       "title": "How Long Until Nothing Remains? (2256F)",
       "category": "binary search",
       "language": "C++20 (GCC 13-64)",
-      "difficulty": "2300",
+      "difficulty": "2400",
       "url": "https://codeforces.com/contest/2256/problem/F",
       "solvedAt": "2026-08-09T16:05:45.000Z"
     },
@@ -3808,7 +3808,7 @@
       "title": "4-beauty (2253F)",
       "category": "bitmasks",
       "language": "C++20 (GCC 13-64)",
-      "difficulty": "2600",
+      "difficulty": "2700",
       "url": "https://codeforces.com/contest/2253/problem/F",
       "solvedAt": "2026-08-07T16:02:34.000Z"
     },
@@ -3818,7 +3818,7 @@
       "title": "Hypercarp and Interdimensional Jumps (2253D)",
       "category": "binary search",
       "language": "C++20 (GCC 13-64)",
-      "difficulty": "1800",
+      "difficulty": "1900",
       "url": "https://codeforces.com/contest/2253/problem/D",
       "solvedAt": "2026-08-07T15:46:53.000Z"
     },

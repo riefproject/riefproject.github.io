@@ -132,7 +132,12 @@ const copy = computed(() => {
     activeDays: id ? 'Hari Aktif' : 'Active Days',
     activeDaysHelper: (streak: number) =>
       id ? `Streak terpanjang: ${streak} hari` : `Longest streak: ${streak} days`,
-    activeDaysBadge: (days: number) => `${days} ${id ? 'hari aktif' : 'active days'}`,
+    activeDaysBadge: (total: number, days: number) => {
+      const formattedTotal = total.toLocaleString(id ? 'id-ID' : 'en-US')
+      return id ?
+          `${formattedTotal} aktivitas · ${days} hari aktif`
+        : `${formattedTotal} ${total === 1 ? 'activity' : 'activities'} · ${days} ${days === 1 ? 'active day' : 'active days'}`
+    },
     cpBadge: (tries: number, ac: number) => `${tries} ${id ? 'percobaan' : 'tries'} · ${ac} AC`,
     devBadge: (count: number) => `${count} ${id ? 'kontribusi' : 'contributions'}`,
   }
@@ -204,7 +209,12 @@ const stats = computed<StatItem[]>(() => {
   ]
 })
 
-const activityBadge = computed(() => copy.value.activeDaysBadge(props.viewModel.summary.activeDays))
+const activityBadge = computed(() =>
+  copy.value.activeDaysBadge(
+    props.viewModel.heatmaps.activity.total,
+    props.viewModel.summary.activeDays
+  )
+)
 const cpBadge = computed(() =>
   copy.value.cpBadge(props.viewModel.summary.cpTries, props.viewModel.summary.cpAc)
 )

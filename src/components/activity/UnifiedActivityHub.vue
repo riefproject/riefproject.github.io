@@ -91,7 +91,12 @@ const heatmapTitle = computed(() => {
 })
 
 const heatmapCountBadge = computed(() => {
-  return `${activeDaysCount.value} ${isId.value ? 'hari aktif' : 'active days'}`
+  const total = totalActivityCount.value
+  const days = activeDaysCount.value
+  const formattedTotal = total.toLocaleString(isId.value ? 'id-ID' : 'en-US')
+  return isId.value ?
+      `${formattedTotal} aktivitas · ${days} hari aktif`
+    : `${formattedTotal} ${total === 1 ? 'activity' : 'activities'} · ${days} ${days === 1 ? 'active day' : 'active days'}`
 })
 
 // Unified Heatmap construction
@@ -120,6 +125,7 @@ const heatmapDays = computed(() =>
 const heatmapWeeks = computed(() => toWeeks(heatmapDays.value))
 const heatmapMonths = computed(() => buildMonths(heatmapWeeks.value))
 const activeDaysCount = computed(() => heatmapDays.value.filter((d) => d.count > 0).length)
+const totalActivityCount = computed(() => heatmapDays.value.reduce((sum, d) => sum + d.count, 0))
 
 const resolveUnifiedMetrics = (day: HeatmapDay, isIdState: boolean): HeatmapTooltipMetric[] => {
   const metrics: HeatmapTooltipMetric[] = []

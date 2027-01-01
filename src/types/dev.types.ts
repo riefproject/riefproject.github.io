@@ -17,8 +17,8 @@ export interface GitRepo {
   name: string
   fullName?: string
   url?: string
-  description?: string
-  language?: string
+  description?: string | null
+  language?: string | null
   stars?: number
   forks?: number
   private?: boolean

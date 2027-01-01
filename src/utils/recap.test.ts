@@ -5,6 +5,7 @@ import type { DevActivityData } from '../types/dev.types'
 import {
   buildRecapLanguageBreakdown,
   buildRecapViewModel,
+  computeRecapYAxis,
   filterAchievementsForPeriod,
   filterProblemsForPeriod,
   listRecapYears,
@@ -425,5 +426,15 @@ describe('filterProblemsForPeriod', () => {
     ]
 
     expect(filterProblemsForPeriod(problems, period).map((problem) => problem.id)).toEqual(['b', 'c'])
+  })
+})
+
+describe('computeRecapYAxis', () => {
+  it('produces clean integer ticks covering the max value', () => {
+    expect(computeRecapYAxis(0)).toEqual({ max: 4, ticks: [4, 3, 2, 1, 0] })
+    expect(computeRecapYAxis(7)).toEqual({ max: 8, ticks: [8, 6, 4, 2, 0] })
+    expect(computeRecapYAxis(10)).toEqual({ max: 20, ticks: [20, 15, 10, 5, 0] })
+    expect(computeRecapYAxis(88)).toEqual({ max: 100, ticks: [100, 75, 50, 25, 0] })
+    expect(computeRecapYAxis(135)).toEqual({ max: 200, ticks: [200, 150, 100, 50, 0] })
   })
 })

@@ -702,6 +702,23 @@ const buildCpMapFromSolved = (cpMap: HeatmapMap, problems: RecapProblem[]): Heat
   return result
 }
 
+export const computeRecapYAxis = (maxValue: number, intervals = 4): { max: number; ticks: number[] } => {
+  const safeMax = Math.max(1, Math.ceil(maxValue))
+  const rawStep = safeMax / intervals
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)))
+  const normalized = rawStep / magnitude
+  const niceFactor =
+    normalized <= 1 ? 1
+    : normalized <= 2 ? 2
+    : normalized <= 2.5 && magnitude >= 10 ? 2.5
+    : normalized <= 5 ? 5
+    : 10
+  const step = Math.max(1, Math.round(niceFactor * magnitude))
+  const max = step * intervals
+  const ticks = Array.from({ length: intervals + 1 }, (_, i) => max - i * step)
+  return { max, ticks }
+}
+
 export const buildRecapViewModel = (period: RecapPeriod, data: RecapDataSources): RecapViewModel => {
   const githubMap = getGithubHeatmapMap(data.devData)
   const gitlabMap = getGitlabHeatmapMap(data.devData)

@@ -1,12 +1,12 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T08:21:53.196Z",
+    "updatedAt": "2027-01-01T10:00:33.196Z",
     "source": "scheduled-crawl"
   },
   "overview": {
-    "totalContributions": 941,
-    "lastYearContributions": 377,
-    "currentStreak": 0,
+    "totalContributions": 942,
+    "lastYearContributions": 378,
+    "currentStreak": 1,
     "longestStreak": 13,
     "heatmap": {
       "2024-06-23": 0,
@@ -931,26 +931,26 @@
       "2026-12-29": 0,
       "2026-12-30": 0,
       "2026-12-31": 0,
-      "2027-01-01": 0
+      "2027-01-01": 1
     },
     "yearlyTotal": {
       "2024": 59,
       "2025": 505,
       "2026": 377,
-      "2027": 0
+      "2027": 1
     }
   },
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2027-01-01T08:21:49.749Z",
+        "updatedAt": "2027-01-01T10:00:29.384Z",
         "username": "riefproject",
         "source": "github-graphql"
       },
       "overview": {
-        "totalContributions": 941,
-        "lastYearContributions": 377,
-        "currentStreak": 0,
+        "totalContributions": 942,
+        "lastYearContributions": 378,
+        "currentStreak": 1,
         "longestStreak": 13,
         "heatmap": {
           "2024-06-23": {
@@ -4642,15 +4642,15 @@
             "level": 0
           },
           "2027-01-01": {
-            "count": 0,
-            "level": 0
+            "count": 1,
+            "level": 1
           }
         },
         "yearlyTotal": {
           "2024": 59,
           "2025": 505,
           "2026": 377,
-          "2027": 0
+          "2027": 1
         }
       },
       "user": {
@@ -4687,11 +4687,11 @@
         {
           "name": "Dart",
           "bytes": 1087627,
-          "percentage": 7.3
+          "percentage": 7.2
         },
         {
           "name": "Vue",
-          "bytes": 1023118,
+          "bytes": 1023315,
           "percentage": 6.8
         },
         {
@@ -4701,8 +4701,8 @@
         },
         {
           "name": "JavaScript",
-          "bytes": 391085,
-          "percentage": 2.6
+          "bytes": 397771,
+          "percentage": 2.7
         },
         {
           "name": "Rust",
@@ -4718,6 +4718,134 @@
           "name": "Blade",
           "bytes": 263159,
           "percentage": 1.8
+        }
+      ],
+      "languagesByYear": {
+        "2024": [
+          {
+            "name": "HTML",
+            "percentage": 78.6
+          },
+          {
+            "name": "C",
+            "percentage": 21.4
+          }
+        ],
+        "2025": [
+          {
+            "name": "Vue",
+            "percentage": 28.8
+          },
+          {
+            "name": "C++",
+            "percentage": 22.3
+          },
+          {
+            "name": "Java",
+            "percentage": 19.4
+          },
+          {
+            "name": "C",
+            "percentage": 18.2
+          },
+          {
+            "name": "JavaScript",
+            "percentage": 4.1
+          },
+          {
+            "name": "PHP",
+            "percentage": 4.1
+          },
+          {
+            "name": "Python",
+            "percentage": 1.7
+          },
+          {
+            "name": "C#",
+            "percentage": 0.7
+          },
+          {
+            "name": "Jupyter Notebook",
+            "percentage": 0.5
+          },
+          {
+            "name": "HTML",
+            "percentage": 0.2
+          }
+        ],
+        "2026": [
+          {
+            "name": "Vue",
+            "percentage": 37.7
+          },
+          {
+            "name": "Python",
+            "percentage": 32.3
+          },
+          {
+            "name": "Dart",
+            "percentage": 20.1
+          },
+          {
+            "name": "JavaScript",
+            "percentage": 5.7
+          },
+          {
+            "name": "C++",
+            "percentage": 1.5
+          },
+          {
+            "name": "HTML",
+            "percentage": 1.5
+          },
+          {
+            "name": "Go",
+            "percentage": 0.9
+          },
+          {
+            "name": "C#",
+            "percentage": 0.3
+          }
+        ],
+        "2027": [
+          {
+            "name": "Vue",
+            "percentage": 100
+          }
+        ]
+      },
+      "languagesLastYear": [
+        {
+          "name": "Vue",
+          "percentage": 37.9
+        },
+        {
+          "name": "Python",
+          "percentage": 32.2
+        },
+        {
+          "name": "Dart",
+          "percentage": 20
+        },
+        {
+          "name": "JavaScript",
+          "percentage": 5.7
+        },
+        {
+          "name": "C++",
+          "percentage": 1.5
+        },
+        {
+          "name": "HTML",
+          "percentage": 1.5
+        },
+        {
+          "name": "Go",
+          "percentage": 0.9
+        },
+        {
+          "name": "C#",
+          "percentage": 0.3
         }
       ],
       "topRepos": [
@@ -5012,6 +5140,44 @@
           },
           {
             "name": "Dockerfile",
+            "percentage": 0
+          }
+        ],
+        "languagesByYear": {
+          "2026": [
+            {
+              "name": "TypeScript",
+              "percentage": 99.9
+            },
+            {
+              "name": "Shell",
+              "percentage": 0.1
+            },
+            {
+              "name": "Dockerfile",
+              "percentage": 0
+            },
+            {
+              "name": "JavaScript",
+              "percentage": 0
+            }
+          ]
+        },
+        "languagesLastYear": [
+          {
+            "name": "TypeScript",
+            "percentage": 99.9
+          },
+          {
+            "name": "Shell",
+            "percentage": 0.1
+          },
+          {
+            "name": "Dockerfile",
+            "percentage": 0
+          },
+          {
+            "name": "JavaScript",
             "percentage": 0
           }
         ]

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T14:28:04.432Z",
+    "updatedAt": "2027-01-01T23:14:13.922Z",
     "source": "scheduled-crawl"
   },
   "overview": {
@@ -943,7 +943,7 @@
   "platforms": {
     "github": {
       "meta": {
-        "updatedAt": "2027-01-01T14:28:01.082Z",
+        "updatedAt": "2027-01-01T23:14:09.972Z",
         "username": "riefproject",
         "source": "github-graphql"
       },
@@ -4672,52 +4672,52 @@
         {
           "name": "C++",
           "bytes": 4742729,
-          "percentage": 31.4
-        },
-        {
-          "name": "C",
-          "bytes": 3630085,
-          "percentage": 24.1
+          "percentage": 44.3
         },
         {
           "name": "Python",
           "bytes": 1629288,
-          "percentage": 10.8
+          "percentage": 15.2
         },
         {
           "name": "Dart",
           "bytes": 1087627,
-          "percentage": 7.2
+          "percentage": 10.2
         },
         {
           "name": "Vue",
-          "bytes": 1050617,
-          "percentage": 7
+          "bytes": 1062706,
+          "percentage": 9.9
         },
         {
           "name": "PHP",
-          "bytes": 663892,
-          "percentage": 4.4
-        },
-        {
-          "name": "JavaScript",
-          "bytes": 406091,
-          "percentage": 2.7
+          "bytes": 417011,
+          "percentage": 3.9
         },
         {
           "name": "Rust",
           "bytes": 311966,
+          "percentage": 2.9
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 311492,
+          "percentage": 2.9
+        },
+        {
+          "name": "C#",
+          "bytes": 228720,
           "percentage": 2.1
         },
         {
-          "name": "Java",
-          "bytes": 276432,
+          "name": "Go",
+          "bytes": 194034,
           "percentage": 1.8
         },
         {
-          "name": "Blade",
-          "bytes": 263159,
-          "percentage": 1.7
+          "name": "TypeScript",
+          "bytes": 144505,
+          "percentage": 1.4
         }
       ],
       "languagesByYear": {

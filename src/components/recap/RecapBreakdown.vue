@@ -27,20 +27,10 @@
       </div>
     </section>
 
-    <section v-if="sections.cpLanguages || sections.devLanguages" class="recap-panel">
+    <section v-if="sections.devLanguages" class="recap-panel">
       <h3>{{ copy.languagesTitle }}</h3>
-      <div
-        class="recap-languages"
-        :class="{ 'recap-languages--split': sections.cpLanguages && sections.devLanguages }">
-        <div v-if="sections.cpLanguages" class="recap-language-col">
-          <span class="recap-block__label">{{ copy.cpLabel }}</span>
-          <LanguageBars
-            :languages="cpLanguages"
-            :isId="isId"
-            :showHeader="false"
-            :showPercentage="false" />
-        </div>
-        <div v-if="sections.devLanguages" class="recap-language-col">
+      <div class="recap-languages">
+        <div class="recap-language-col">
           <span class="recap-block__label">{{ copy.devLabel }}</span>
           <LanguageBars
             :languages="devLanguagesTop"
@@ -86,10 +76,6 @@ const copy = computed(() => {
     comparisonLabel: id ? 'Soal Berhasil AC' : 'Problems Accepted',
     platforms: id ? 'Platform' : 'Platforms',
     languagesTitle: id ? 'Bahasa' : 'Languages',
-    cpLabel:
-      props.languageScopes.cp === 'period' ? 'Competitive Programming'
-      : id ? 'Competitive Programming (sepanjang waktu)'
-      : 'Competitive Programming (all-time)',
     devLabel:
       props.languageScopes.dev === 'period' ? 'Development'
       : id ? 'Development (sepanjang waktu)'
@@ -101,9 +87,7 @@ const hasCpDetails = computed(
   () => props.sections.cpBreakdown && (props.sections.cpComparison || props.cp.platforms.length > 1)
 )
 
-const hasContent = computed(
-  () => hasCpDetails.value || props.sections.cpLanguages || props.sections.devLanguages
-)
+const hasContent = computed(() => hasCpDetails.value || props.sections.devLanguages)
 
 const currentLabel = computed(() => {
   if (props.period.mode === 'year' && props.period.year) return String(props.period.year)
@@ -128,7 +112,6 @@ const comparisonDelta = computed(() => {
   return `${sign}${comparison.percentChange}%`
 })
 
-const cpLanguages = computed(() => props.cp.languages.slice(0, 5))
 const devLanguagesTop = computed(() => props.devLanguages.slice(0, 5))
 </script>
 
@@ -217,10 +200,6 @@ const devLanguagesTop = computed(() => props.devLanguages.slice(0, 5))
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-}
-
-.recap-languages--split {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .recap-language-col {

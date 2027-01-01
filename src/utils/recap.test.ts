@@ -315,7 +315,6 @@ describe('buildRecapViewModel', () => {
       monthly: false,
       cpBreakdown: false,
       cpComparison: false,
-      cpLanguages: false,
       devLanguages: false,
       projects: false,
     })
@@ -382,7 +381,6 @@ describe('buildRecapViewModel', () => {
       monthly: true,
       cpBreakdown: true,
       cpComparison: false,
-      cpLanguages: true,
       devLanguages: true,
       projects: true,
     })

@@ -278,10 +278,7 @@ const highlights = computed<StatItem[]>(() => {
 })
 
 const hasBreakdown = computed(
-  () =>
-    props.viewModel.sections.cpBreakdown ||
-    props.viewModel.sections.cpLanguages ||
-    props.viewModel.sections.devLanguages
+  () => props.viewModel.sections.cpBreakdown || props.viewModel.sections.devLanguages
 )
 
 const resolveActivityMetrics = (day: HeatmapDay, isIdState: boolean): HeatmapTooltipMetric[] => {

@@ -86,7 +86,6 @@ export interface RecapSections {
   monthly: boolean
   cpBreakdown: boolean
   cpComparison: boolean
-  cpLanguages: boolean
   devLanguages: boolean
   projects: boolean
 }
@@ -133,7 +132,6 @@ export const RECAP_THRESHOLDS = {
   monthlyTotal: 10,
   monthlyActiveMonths: 2,
   cpSolved: 10,
-  cpLanguageSolved: 10,
   cpAcceptanceTries: 10,
   cpComparisonMinPrevious: 5,
   topLanguageMinSolved: 5,
@@ -755,10 +753,6 @@ export const buildRecapViewModel = (period: RecapPeriod, data: RecapDataSources)
   const monthly = buildMonthlyActivity(activity.days, period.startDate, period.endDate)
   const highlights = buildHighlights(activity.days, activity.heatmap.activeDays, activity.heatmap.total)
   const activeMonths = monthly.filter((month) => month.total > 0).length
-  const cpPeriodLanguageBars =
-    cpStats.solved >= RECAP_THRESHOLDS.cpLanguageSolved &&
-    cpStats.languages.length >= 2 &&
-    (cpStats.languages[1]?.percentage ?? 0) >= RECAP_THRESHOLDS.languageSecondShare
   const devLanguageShares = devLanguageStats.map((language) => language.percentage).sort((a, b) => b - a)
   const devLanguageBars = devLanguageShares.length >= 2 && devLanguageShares[1] >= RECAP_THRESHOLDS.languageSecondShare
 
@@ -801,7 +795,6 @@ export const buildRecapViewModel = (period: RecapPeriod, data: RecapDataSources)
       monthly: activity.heatmap.total >= RECAP_THRESHOLDS.monthlyTotal && activeMonths >= RECAP_THRESHOLDS.monthlyActiveMonths,
       cpBreakdown: cpStats.solved >= RECAP_THRESHOLDS.cpSolved,
       cpComparison: cpStats.solved >= RECAP_THRESHOLDS.cpSolved && previousSolved >= RECAP_THRESHOLDS.cpComparisonMinPrevious,
-      cpLanguages: cpPeriodLanguageBars,
       devLanguages: devLanguageBars,
       projects: projects.length >= RECAP_THRESHOLDS.projectCount,
     },

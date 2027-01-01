@@ -89,6 +89,7 @@ export type Achievement = {
   highlight?: LocaleText
   link?: string
   logo?: string
+  logoLight?: string
   credentialId?: string
   credentialUrl?: string
   certificateImage?: string | string[]

@@ -196,8 +196,18 @@ onUnmounted(() => {
                 <!-- Header -->
                 <div class="mb-4 flex flex-col items-start">
                   <div class="flex items-center gap-2 mb-1.5">
+                    <template v-if="achievement.logo && achievement.logoLight">
+                      <img
+                        :src="achievement.logo"
+                        :alt="achievement.issuer[locale] || achievement.issuer.en"
+                        class="w-8 h-8 object-contain logo-variant-dark" />
+                      <img
+                        :src="achievement.logoLight"
+                        :alt="achievement.issuer[locale] || achievement.issuer.en"
+                        class="w-8 h-8 object-contain logo-variant-light" />
+                    </template>
                     <img
-                      v-if="achievement.logo"
+                      v-else-if="achievement.logo"
                       :src="achievement.logo"
                       :alt="achievement.issuer[locale] || achievement.issuer.en"
                       class="w-8 h-8 object-contain" />

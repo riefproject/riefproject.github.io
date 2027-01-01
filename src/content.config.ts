@@ -109,6 +109,7 @@ export const collections = {
       highlight: localeTextSchema.optional(),
       link: z.string().optional(),
       logo: z.string().optional(),
+      logoLight: z.string().optional(),
       credentialId: z.string().optional(),
       credentialUrl: z.string().optional(),
       certificateImage: z.array(z.string()).optional(),

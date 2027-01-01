@@ -1,8 +1,8 @@
 {
   "type": "competitions",
   "title": {
-    "en": "Coding and Algorithm Tournament ",
-    "id": "Coding and Algorithm Tournament "
+    "en": "Coding & Algorithms Tournament 2026",
+    "id": "Coding & Algorithms Tournament 2026"
   },
   "issuer": {
     "en": "Ecommurz",
@@ -10,8 +10,8 @@
   },
   "date": "2026",
   "highlight": {
-    "en": "Semi-Finalist",
-    "id": "Semi-Finalis"
+    "en": "Semifinalist",
+    "id": "Semifinalis"
   },
   "link": "-",
   "logo": "/img/cat-2026/logo.webp",

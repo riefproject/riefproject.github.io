@@ -1,0 +1,22 @@
+{
+  "type": "competitions",
+  "title": {
+    "en": "COMPFEST 18 - Senior Competitive Programming",
+    "id": "COMPFEST 18 - Senior Competitive Programming"
+  },
+  "issuer": {
+    "en": "COMPFEST · Universitas Indonesia",
+    "id": "COMPFEST · Universitas Indonesia"
+  },
+  "date": "2026",
+  "highlight": {
+    "en": "Participant",
+    "id": "Peserta"
+  },
+  "link": "-",
+  "logo": "/img/compfest-18-2026/logo-dark.webp",
+  "logoLight": "/img/compfest-18-2026/logo-light.webp",
+  "credentialId": "cf-2026-e559b63f-5abc-452e-ad38-90072b68a076",
+  "credentialUrl": "http://verify.compfest.id/verify/cf-2026-e559b63f-5abc-452e-ad38-90072b68a076",
+  "certificateImage": ["/img/certs/competitions/compfest18-cp-participant.webp"]
+}

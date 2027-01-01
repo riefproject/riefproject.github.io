@@ -1,0 +1,21 @@
+{
+  "type": "competitions",
+  "title": {
+    "en": "ICPC Asia Jakarta Regional Contest 2026",
+    "id": "ICPC Asia Jakarta Regional Contest 2026"
+  },
+  "issuer": {
+    "en": "ICPC Foundation · BINUS University",
+    "id": "ICPC Foundation · BINUS University"
+  },
+  "date": "2026",
+  "highlight": {
+    "en": "Honorable Mention",
+    "id": "Honorable Mention"
+  },
+  "link": "https://icpc.global/",
+  "logo": "/img/icpc-asia-jakarta-regional-contest-2026/icpc.webp",
+  "credentialId": "2MH9AC3UUDJ6",
+  "credentialUrl": "https://icpc.global/ICPCID/2MH9AC3UUDJ6",
+  "certificateImage": ["/img/certs/competitions/icpc26-rc-me.webp", "/img/certs/competitions/icpc26-rc-team.webp"]
+}

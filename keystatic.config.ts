@@ -104,6 +104,11 @@ export default config({
           directory: 'public/img',
           publicPath: '/img/',
         }),
+        logoLight: fields.image({
+          label: 'Logo (Light Mode)',
+          directory: 'public/img',
+          publicPath: '/img/',
+        }),
         credentialId: fields.text({ label: 'Credential ID' }),
         credentialUrl: fields.text({ label: 'Credential URL' }),
         certificateImage: fields.array(

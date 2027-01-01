@@ -1,0 +1,20 @@
+{
+  "type": "competitions",
+  "title": {
+    "en": "GEMASTIK XIX 2026 - Competitive Programming",
+    "id": "GEMASTIK XIX 2026 - Divisi Pemrograman"
+  },
+  "issuer": {
+    "en": "Ministry of Higher Education, Science, and Technology · Bina Nusantara University",
+    "id": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi · Universitas Bina Nusantara"
+  },
+  "date": "2026",
+  "highlight": {
+    "en": "Finalist",
+    "id": "Finalis"
+  },
+  "link": "-",
+  "logo": "/img/gemastik-xix-2026/logo.webp",
+  "credentialId": "4201/DST/B2/DT.01.02/2026",
+  "certificateImage": ["/img/certs/competitions/gemastik19-cp-finalist.webp"]
+}

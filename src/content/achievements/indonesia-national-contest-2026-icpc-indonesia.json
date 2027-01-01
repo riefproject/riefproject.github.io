@@ -1,0 +1,21 @@
+{
+  "type": "competitions",
+  "title": {
+    "en": "Indonesia National Contest 2026 (ICPC Indonesia)",
+    "id": "Indonesia National Contest 2026 (ICPC Indonesia)"
+  },
+  "issuer": {
+    "en": "ICPC Indonesia · BINUS University",
+    "id": "ICPC Indonesia · BINUS University"
+  },
+  "date": "2026",
+  "highlight": {
+    "en": "Ranked · Qualified to ICPC Regional Asia",
+    "id": "Ranked · Lolos ke ICPC Regional Asia"
+  },
+  "link": "https://icpc.global/",
+  "logo": "/img/indonesia-national-contest-2026-icpc-indonesia/icpc.webp",
+  "credentialId": "2MH9AC3UUDJ6",
+  "credentialUrl": "https://icpc.global/ICPCID/2MH9AC3UUDJ6",
+  "certificateImage": ["/img/certs/competitions/inc26-me.webp"]
+}

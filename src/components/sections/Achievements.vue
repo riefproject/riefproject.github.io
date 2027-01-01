@@ -141,8 +141,26 @@ const visibleItems = computed(() => groupedAchievements.value[activeTab.value] ?
             <p>{{ resolveText(item.issuer) }}</p>
           </div>
           <!-- Show logo when provided on any item -->
+          <template v-if="item.logo && item.logoLight">
+            <img
+              :src="item.logo"
+              :alt="resolveText(item.issuer)"
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+              class="cert-logo logo-variant-dark" />
+            <img
+              :src="item.logoLight"
+              :alt="resolveText(item.issuer)"
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+              class="cert-logo logo-variant-light" />
+          </template>
           <img
-            v-if="item.logo"
+            v-else-if="item.logo"
             :src="item.logo"
             :alt="resolveText(item.issuer)"
             width="48"

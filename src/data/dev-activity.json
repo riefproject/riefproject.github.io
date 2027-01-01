@@ -4938,15 +4938,7 @@
           "updatedAt": "2026-11-12T07:58:49Z",
           "archived": false,
           "private": false,
-          "topics": [
-            "cv",
-            "github-pages",
-            "personal-website",
-            "portfolio",
-            "responsive",
-            "resume",
-            "showcase"
-          ]
+          "topics": ["cv", "github-pages", "personal-website", "portfolio", "responsive", "resume", "showcase"]
         },
         {
           "name": "riefproject",
@@ -5026,16 +5018,7 @@
           "updatedAt": "2025-12-30T18:31:14Z",
           "archived": false,
           "private": false,
-          "topics": [
-            "c",
-            "data-structures",
-            "file-manager",
-            "gui-application",
-            "raygui",
-            "raylib",
-            "undo-redo",
-            "windows"
-          ]
+          "topics": ["c", "data-structures", "file-manager", "gui-application", "raygui", "raylib", "undo-redo", "windows"]
         }
       ],
       "prStats": {

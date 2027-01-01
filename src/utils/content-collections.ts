@@ -1,4 +1,5 @@
 import { getCollection, getEntry } from 'astro:content'
+import { sortAchievements } from './achievements'
 import { getContentSlug, sortByOrder } from './content'
 import type { Contact, LayoutContent, ProfileContent, SocialContent } from '../types/profile.types'
 
@@ -44,7 +45,7 @@ export const getSortedAchievements = async () => {
     ...entry.data,
     id: entry.id,
   }))
-  return sortByOrder(achievements, layout?.achievementsOrder || [], getContentSlug)
+  return sortAchievements(sortByOrder(achievements, layout?.achievementsOrder || [], getContentSlug))
 }
 
 export const getEducation = async () => (await getCollection('education')).map((entry) => ({ ...entry.data, id: entry.id }))

@@ -10,10 +10,12 @@ type AchievementsProps = {
   items: Achievement[]
   tabs?: AchievementTab[]
   initialLocale?: 'en' | 'id'
+  initialLimit?: number
 }
 
 const props = withDefaults(defineProps<AchievementsProps>(), {
   items: () => [],
+  initialLimit: 9,
 })
 
 // Modal state
@@ -56,7 +58,12 @@ watch(
 )
 
 const searchQuery = ref('')
+const isExpanded = ref(false)
 const { isId, resolveText } = useLocale(props.initialLocale)
+
+watch(activeTab, () => {
+  isExpanded.value = false
+})
 
 const getHighlightTags = (value?: LocaleText) => parseHighlightTags(resolveText(value))
 
@@ -68,6 +75,8 @@ const copy = computed(() =>
       search: 'Cari pencapaian...',
       empty: 'Tidak ada data pada kategori ini.',
       viewCertificate: 'Lihat sertifikat',
+      showMore: 'Lihat selengkapnya',
+      showLess: 'Tampilkan lebih sedikit',
     }
   : {
       heading: 'Achievements & credentials',
@@ -75,6 +84,8 @@ const copy = computed(() =>
       search: 'Search achievements...',
       empty: 'No records match this category.',
       viewCertificate: 'View certificate',
+      showMore: 'Show more',
+      showLess: 'Show less',
     }
 )
 
@@ -103,6 +114,23 @@ const groupedAchievements = computed(() =>
 )
 
 const visibleItems = computed(() => groupedAchievements.value[activeTab.value] ?? [])
+
+const hasActiveSearch = computed(() => searchQuery.value.trim().length > 0)
+
+const canToggleExpand = computed(
+  () =>
+    props.initialLimit > 0 &&
+    !hasActiveSearch.value &&
+    visibleItems.value.length > props.initialLimit
+)
+
+const displayedItems = computed(() =>
+  canToggleExpand.value && !isExpanded.value ?
+    visibleItems.value.slice(0, props.initialLimit)
+  : visibleItems.value
+)
+
+const hiddenCount = computed(() => Math.max(0, visibleItems.value.length - props.initialLimit))
 </script>
 
 <template>
@@ -129,9 +157,9 @@ const visibleItems = computed(() => groupedAchievements.value[activeTab.value] ?
       </div>
     </div>
 
-    <div v-if="visibleItems.length" class="achievements-grid">
+    <div v-if="displayedItems.length" class="achievements-grid">
       <article
-        v-for="item in visibleItems"
+        v-for="item in displayedItems"
         :key="item.title.en + item.date"
         class="achievement-card clickable"
         @click="openModal(item)">
@@ -198,6 +226,29 @@ const visibleItems = computed(() => groupedAchievements.value[activeTab.value] ?
     <p v-else class="empty-state">
       {{ copy.empty }}
     </p>
+
+    <div v-if="canToggleExpand" class="achievements-more">
+      <button
+        type="button"
+        class="show-more-btn"
+        :aria-expanded="isExpanded"
+        @click="isExpanded = !isExpanded">
+        <span>{{ isExpanded ? copy.showLess : `${copy.showMore} (+${hiddenCount})` }}</span>
+        <svg
+          class="show-more-icon"
+          :class="{ rotated: isExpanded }"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </div>
 
     <!-- Certificate Modal -->
     <CertificateModal
@@ -399,6 +450,45 @@ const visibleItems = computed(() => groupedAchievements.value[activeTab.value] ?
 .empty-state {
   margin: 2rem 0 0;
   color: var(--muted);
+}
+
+.achievements-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.show-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.show-more-btn:hover {
+  background: var(--bg-elevated);
+  transform: translateY(-1px);
+}
+
+.show-more-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.show-more-icon.rotated {
+  transform: rotate(180deg);
 }
 
 @media (min-width: 768px) {

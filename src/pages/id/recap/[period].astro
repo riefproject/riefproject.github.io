@@ -1,0 +1,10 @@
+---
+import RecapPage from '../../../components/recap/RecapPage.astro'
+import { getRecapStaticPaths, type RecapRouteProps } from '../../../utils/recap-paths'
+
+export const getStaticPaths = getRecapStaticPaths
+
+const { period } = Astro.props as RecapRouteProps
+---
+
+<RecapPage period={period} />

@@ -8,7 +8,7 @@
       <div v-for="lang in languages" :key="lang.name" class="lang-row">
         <div class="lang-head">
           <span class="lang-name">{{ lang.name }}</span>
-          <span class="lang-pct">{{ lang.percentage }}%</span>
+          <span v-if="showPercentage" class="lang-pct">{{ lang.percentage }}%</span>
         </div>
         <div class="lang-bar-track">
           <div class="lang-bar-fill" :style="{ width: `${lang.percentage}%` }"></div>
@@ -35,6 +35,7 @@ const props = withDefaults(
     subtitleEn?: string
     subtitleId?: string
     showHeader?: boolean
+    showPercentage?: boolean
   }>(),
   {
     isId: false,
@@ -43,6 +44,7 @@ const props = withDefaults(
     subtitleEn: '',
     subtitleId: '',
     showHeader: true,
+    showPercentage: true,
   }
 )
 

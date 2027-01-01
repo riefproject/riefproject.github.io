@@ -11,7 +11,9 @@ export default defineConfig({
   site: 'https://riefproject.my.id',
   integrations: [
     vue(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/\/recap(\/|$)/.test(new URL(page).pathname),
+    }),
     react(),
     process.env.NODE_ENV === 'production' ? null : keystatic(),
     {

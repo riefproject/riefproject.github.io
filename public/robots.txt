@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /recap/
+Disallow: /id/recap/
 
 Sitemap: https://riefproject.my.id/sitemap-index.xml

@@ -1,0 +1,179 @@
+---
+import DashboardPage from '../layout/DashboardPage.astro'
+import Achievements from '../sections/Achievements.vue'
+import RecapDashboard from './RecapDashboard.vue'
+import FeaturedProjects from '../projects/FeaturedProjects.vue'
+import devData from '../../data/dev-activity.json'
+import cpData from '../../data/cp-data.json'
+import cpProblemsData from '../../data/cp-problems.json'
+import { ACHIEVEMENT_TABS } from '../../data/achievementTabs'
+import { getSortedAchievements, getSortedProjects } from '../../utils/content-collections'
+import { t as locale } from '../../utils/i18n'
+import { localeFromPath, localizePath } from '../../utils/routing'
+import {
+  buildRecapViewModel,
+  filterAchievementsForPeriod,
+  resolveRecapPeriod,
+  type CpProblemsData,
+} from '../../utils/recap'
+import '../../styles/dev-shared.css'
+import type { DevActivityData } from '../../types/dev.types'
+import type { CpData } from '../../types/cp.types'
+import type { Achievement, AchievementTab, Project } from '../../types/profile.types'
+
+type Props = {
+  period: string
+}
+
+const { period: periodSlug } = Astro.props as Props
+const now = new Date()
+const resolvedPeriod = resolveRecapPeriod(periodSlug, now)
+
+if (!resolvedPeriod) {
+  throw new Error(`Unknown recap period: ${periodSlug}`)
+}
+
+const [sortedAchievements, sortedProjects] = await Promise.all([
+  getSortedAchievements(),
+  getSortedProjects(),
+])
+const achievements = sortedAchievements as unknown as Achievement[]
+const projects = sortedProjects as unknown as Project[]
+
+const recap = buildRecapViewModel(resolvedPeriod, {
+  devData: devData as unknown as DevActivityData,
+  cpData: cpData as unknown as CpData,
+  problems: cpProblemsData as unknown as CpProblemsData,
+  achievements,
+  projects,
+})
+
+const periodAchievements = filterAchievementsForPeriod(achievements, resolvedPeriod)
+const activeTabs = new Set(periodAchievements.map((item) => item.type))
+const recapTabs: AchievementTab[] = ACHIEVEMENT_TABS.filter((tab) => activeTabs.has(tab.id))
+
+const currentLocale = localeFromPath(Astro.url.pathname)
+const isId = currentLocale === 'id'
+
+const heading =
+  resolvedPeriod.mode === 'past-year' ?
+    locale('Past Year Recap', 'Rekap Setahun Terakhir')
+  : locale(`${resolvedPeriod.year} Recap`, `Rekap ${resolvedPeriod.year}`)
+
+const description =
+  resolvedPeriod.mode === 'past-year' ?
+    locale(
+      'What I worked on over the last 365 days, pulled from the same data as the live dashboards.',
+      'Yang saya kerjakan selama 365 hari terakhir, diambil dari data yang sama dengan dashboard live.'
+    )
+  : locale(
+      `What I worked on in ${resolvedPeriod.year}, pulled from the same data as the live dashboards.`,
+      `Yang saya kerjakan sepanjang ${resolvedPeriod.year}, diambil dari data yang sama dengan dashboard live.`
+    )
+
+const metaTitle = isId ? `${heading.id} | Arief F-sa Wijaya` : `${heading.en} | Arief F-sa Wijaya`
+
+const projectsHeading =
+  resolvedPeriod.mode === 'past-year' ?
+    locale('Open source projects from the past year', 'Proyek open source setahun terakhir')
+  : locale(
+      `Open source projects in ${resolvedPeriod.year}`,
+      `Proyek open source ${resolvedPeriod.year}`
+    )
+const projectsAll = locale('View all projects', 'Lihat semua proyek')
+---
+
+<DashboardPage
+  metaTitle={metaTitle}
+  metaDescription={description[currentLocale]}
+  metaNoindex={true}
+  heading={heading}
+  description={description}
+  backHref="/"
+  backLabel={locale('← Back to Home', '← Kembali ke Beranda')}
+  headerVariant="compact"
+  responsiveTop={false}>
+  <div class="recap-page">
+    <RecapDashboard client:load viewModel={recap} initialLocale={currentLocale} />
+
+    <section
+      class="recap-achievements"
+      aria-label={isId ? 'Pencapaian dan sertifikat' : 'Achievements and certificates'}>
+      <Achievements
+        client:visible
+        items={periodAchievements}
+        tabs={recapTabs}
+        initialLocale={currentLocale}
+      />
+    </section>
+
+    {recap.sections.projects && (
+      <section class="recap-projects" aria-label={projectsHeading[currentLocale]}>
+        <div class="recap-projects__head">
+          <h2>{projectsHeading[currentLocale]}</h2>
+          {recap.projects.length > 3 && (
+            <a href={localizePath('/projects', currentLocale)} class="recap-projects__link">
+              {projectsAll[currentLocale]}
+            </a>
+          )}
+        </div>
+        <FeaturedProjects
+          client:visible
+          projects={recap.projects.slice(0, 3)}
+          initialLocale={currentLocale}
+        />
+      </section>
+    )}
+  </div>
+</DashboardPage>
+
+<style>
+  .recap-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .recap-projects,
+  .recap-achievements {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .recap-projects__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .recap-projects__head h2 {
+    margin: 0;
+    font-size: var(--type-lg);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .recap-projects__link {
+    font-size: var(--type-sm);
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .recap-projects__link:hover {
+    text-decoration: underline;
+  }
+
+  .recap-projects :global(.projects-grid) {
+    margin-top: 1rem;
+  }
+
+  .recap-achievements :global(.achievements-shell) {
+    padding-top: 1.5rem;
+    padding-bottom: 0;
+  }
+</style>

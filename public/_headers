@@ -4,3 +4,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io
+
+/recap/*
+  X-Robots-Tag: noindex, nofollow
+
+/id/recap/*
+  X-Robots-Tag: noindex, nofollow

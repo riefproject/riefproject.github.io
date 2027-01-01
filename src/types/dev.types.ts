@@ -53,6 +53,8 @@ export interface GitPlatformStats {
   mergeRequestsMerged?: number
   mergeRequestsOpened?: number
   languages?: GitLanguage[]
+  languagesByYear?: Record<string, GitLanguage[]>
+  languagesLastYear?: GitLanguage[]
   heatmap?: Record<string, { count?: number; github?: number; gitlab?: number } | number>
 }
 
@@ -69,6 +71,8 @@ export interface DevPlatformProfile {
   }
   heatmap?: Record<string, { count?: number; github?: number; gitlab?: number } | number>
   languages?: GitLanguage[]
+  languagesByYear?: Record<string, GitLanguage[]>
+  languagesLastYear?: GitLanguage[]
   topRepos?: GitRepo[]
 }
 

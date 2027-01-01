@@ -132,6 +132,27 @@ const GH_CONTRIBUTIONS_QUERY = `
   }
 `
 
+const GH_LANGUAGE_ACTIVITY_QUERY = `
+  query LanguageActivity($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        commitContributionsByRepository(maxRepositories: 100) {
+          repository {
+            languages(first: 1, orderBy: { field: SIZE, direction: DESC }) {
+              nodes {
+                name
+              }
+            }
+          }
+          contributions(first: 1) {
+            totalCount
+          }
+        }
+      }
+    }
+  }
+`
+
 const GH_LEVEL_THRESHOLDS = [2, 6, 14]
 
 function ghContributionLevel(count) {
@@ -245,6 +266,91 @@ async function ghGraphqlContributions(username, token, createdAt) {
   }
 
   return ghSummarizeContributions(contributions)
+}
+
+function ghLanguagePercentages(counts) {
+  const entries = Object.entries(counts).filter(([, count]) => Number(count) > 0)
+  const total = entries.reduce((sum, [, count]) => sum + Number(count), 0)
+  if (total <= 0) return []
+  return entries
+    .map(([name, count]) => ({
+      name,
+      percentage: Math.round((Number(count) / total) * 1000) / 10,
+    }))
+    .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name))
+}
+
+async function ghFetchLanguageActivityRange(username, token, from, to) {
+  const data = await ghFetchJson(GITHUB_GRAPHQL_API, token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: GH_LANGUAGE_ACTIVITY_QUERY,
+      variables: { login: username, from: from.toISOString(), to: to.toISOString() },
+    }),
+  })
+  const errors = Array.isArray(data?.errors) ? data.errors : []
+  const repos = data?.data?.user?.contributionsCollection?.commitContributionsByRepository
+  if (!Array.isArray(repos)) {
+    if (errors.length > 0) {
+      throw new Error(`GitHub GraphQL returned ${errors.length} error(s) for language activity`)
+    }
+    return {}
+  }
+  if (errors.length > 0) {
+    console.warn(`  [github] language activity partial response (${errors.length} GraphQL error(s)) — using available repos`)
+  }
+
+  const counts = {}
+  repos.forEach((item) => {
+    const total = Number(item?.contributions?.totalCount || 0)
+    const language = item?.repository?.languages?.nodes?.[0]?.name
+    if (total > 0 && typeof language === 'string' && language.trim()) {
+      counts[language] = (counts[language] || 0) + total
+    }
+  })
+  return counts
+}
+
+async function ghGraphqlLanguageActivity(username, token, createdAt) {
+  const now = new Date()
+  const created = createdAt ? new Date(createdAt) : now
+  const startYear = Math.max(2008, created.getUTCFullYear())
+  const endYear = now.getUTCFullYear()
+  const languagesByYear = {}
+
+  for (let year = startYear; year <= endYear; year += 1) {
+    const yearStart = new Date(Date.UTC(year, 0, 1))
+    const yearEnd = new Date(Date.UTC(year, 11, 31, 23, 59, 59))
+    const from = year === startYear && created > yearStart ? created : yearStart
+    const to = year === endYear && now < yearEnd ? now : yearEnd
+    if (to < from) continue
+
+    try {
+      const counts = await ghFetchLanguageActivityRange(username, token, from, to)
+      const list = ghLanguagePercentages(counts)
+      if (list.length > 0) languagesByYear[String(year)] = list
+    } catch (err) {
+      console.warn(`  [github] language activity unavailable for ${year} (${err.message})`)
+    }
+  }
+
+  let languagesLastYear = []
+  try {
+    const end = new Date()
+    const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), end.getUTCDate() - 364))
+    const counts = await ghFetchLanguageActivityRange(username, token, start, end)
+    languagesLastYear = ghLanguagePercentages(counts)
+  } catch (err) {
+    console.warn(`  [github] rolling language activity unavailable (${err.message})`)
+  }
+
+  return { languagesByYear, languagesLastYear }
+}
+
+async function ghPeriodLanguages(username, createdAt) {
+  if (!GH_ACTIVITY_TOKEN) return null
+  return ghGraphqlLanguageActivity(username, GH_ACTIVITY_TOKEN, createdAt)
 }
 
 async function ghPublicContributions(username) {
@@ -437,7 +543,11 @@ async function crawlGithub(prevGithub = {}) {
     // Keep the previous profile snapshot when the public profile call fails.
   }
 
-  const [contrib, repos] = await Promise.allSettled([ghContributions(GH_USERNAME, createdAt), ghRepos(GH_USERNAME)])
+  const [contrib, repos, languageActivityResult] = await Promise.allSettled([
+    ghContributions(GH_USERNAME, createdAt),
+    ghRepos(GH_USERNAME),
+    ghPeriodLanguages(GH_USERNAME, createdAt),
+  ])
 
   const contributions =
     contrib.status === 'fulfilled' ?
@@ -463,6 +573,16 @@ async function crawlGithub(prevGithub = {}) {
   const fallbackLanguages = Array.isArray(prevGithub.languages) && prevGithub.languages.length > 0 ? prevGithub.languages : []
   const languagesValue =
     languages.status === 'fulfilled' && Array.isArray(languages.value) && languages.value.length > 0 ? languages.value : fallbackLanguages
+  const languageActivity = languageActivityResult.status === 'fulfilled' && languageActivityResult.value ? languageActivityResult.value : null
+  const languagesByYear = {
+    ...(prevGithub.languagesByYear || {}),
+    ...((languageActivity && languageActivity.languagesByYear) || {}),
+  }
+  const languagesLastYear =
+    languageActivity && Array.isArray(languageActivity.languagesLastYear) && languageActivity.languagesLastYear.length > 0 ?
+      languageActivity.languagesLastYear
+    : Array.isArray(prevGithub.languagesLastYear) ? prevGithub.languagesLastYear
+    : []
 
   return {
     meta: { updatedAt: nowIso(), username: GH_USERNAME, source: contributionSource },
@@ -476,6 +596,8 @@ async function crawlGithub(prevGithub = {}) {
     },
     user: userData,
     languages: languagesValue,
+    languagesByYear,
+    languagesLastYear,
     topRepos,
     prStats: {
       total: prStats.status === 'fulfilled' && prStats.value !== null ? prStats.value : prevGithub.prStats?.total || 0,
@@ -537,12 +659,21 @@ async function crawlGitlab() {
 
   const heatmap = {}
   const projectIds = new Set()
+  const projectWindowCounts = {}
+  const projectYearCounts = {}
   let mrOpened = 0
   events.forEach((ev) => {
     if (!ev.created_at) return
     const date = ev.created_at.slice(0, 10)
     heatmap[date] = (heatmap[date] || 0) + 1
-    if (ev.project_id) projectIds.add(ev.project_id)
+    if (ev.project_id) {
+      const projectId = String(ev.project_id)
+      projectIds.add(projectId)
+      projectWindowCounts[projectId] = (projectWindowCounts[projectId] || 0) + 1
+      const year = date.slice(0, 4)
+      if (!projectYearCounts[year]) projectYearCounts[year] = {}
+      projectYearCounts[year][projectId] = (projectYearCounts[year][projectId] || 0) + 1
+    }
     if (ev.target_type === 'MergeRequest' && ev.action_name === 'opened') mrOpened += 1
   })
 
@@ -559,8 +690,9 @@ async function crawlGitlab() {
     console.error('Failed to fetch merged MRs:', err)
   }
 
-  const uniqueProjectIds = Array.from(projectIds).slice(0, 5)
+  const uniqueProjectIds = Array.from(projectIds).slice(0, 20)
   const languageTotals = {}
+  const projectLanguages = {}
   await Promise.all(
     uniqueProjectIds.map(async (pid) => {
       try {
@@ -569,6 +701,7 @@ async function crawlGitlab() {
         })
         if (langRes.ok) {
           const langs = await langRes.json()
+          projectLanguages[pid] = langs
           Object.entries(langs).forEach(([lang, val]) => {
             languageTotals[lang] = (languageTotals[lang] || 0) + val
           })
@@ -587,6 +720,34 @@ async function crawlGitlab() {
     }))
     .sort((a, b) => b.percentage - a.percentage)
 
+  const weightedProjectLanguages = (countsByProject) => {
+    const totals = {}
+    Object.entries(countsByProject).forEach(([pid, eventCount]) => {
+      const langs = projectLanguages[pid]
+      if (!langs || !Number.isFinite(eventCount) || eventCount <= 0) return
+      Object.entries(langs).forEach(([lang, val]) => {
+        const percentage = Number(val)
+        if (!Number.isFinite(percentage) || percentage <= 0) return
+        totals[lang] = (totals[lang] || 0) + percentage * eventCount
+      })
+    })
+    const total = Object.values(totals).reduce((sum, value) => sum + value, 0)
+    if (total <= 0) return []
+    return Object.entries(totals)
+      .map(([name, value]) => ({
+        name,
+        percentage: Math.round((value / total) * 1000) / 10,
+      }))
+      .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name))
+  }
+
+  const languagesByYear = {}
+  Object.entries(projectYearCounts).forEach(([year, counts]) => {
+    const list = weightedProjectLanguages(counts)
+    if (list.length > 0) languagesByYear[year] = list
+  })
+  const languagesLastYear = weightedProjectLanguages(projectWindowCounts)
+
   return {
     heatmap,
     stats: {
@@ -594,6 +755,8 @@ async function crawlGitlab() {
       daysActive: Object.keys(heatmap).length,
       mergeRequests: { opened: mrOpened, merged: mrMerged },
       languages,
+      languagesByYear,
+      languagesLastYear,
     },
   }
 }
@@ -627,10 +790,23 @@ async function mergeGitlabWithArchives(activeGitlab) {
       console.log(`  [gitlab-archive] matched existing archive entry (${archives[existingIndex].id}) — updating snapshot`)
       const existing = archives[existingIndex]
       if ((activeGitlab.stats.totalEvents || 0) >= (existing.stats?.totalEvents || 0)) {
+        const activeStats = activeGitlab.stats || {}
+        const mergedLanguagesByYear = {
+          ...((existing.stats && existing.stats.languagesByYear) || {}),
+          ...(activeStats.languagesByYear || {}),
+        }
+        const mergedLanguagesLastYear =
+          Array.isArray(activeStats.languagesLastYear) && activeStats.languagesLastYear.length > 0 ?
+            activeStats.languagesLastYear
+          : (existing.stats && existing.stats.languagesLastYear) || []
         archives[existingIndex] = {
           ...existing,
           label: 'GitLab',
-          stats: activeGitlab.stats,
+          stats: {
+            ...activeStats,
+            languagesByYear: mergedLanguagesByYear,
+            languagesLastYear: mergedLanguagesLastYear,
+          },
           heatmap: { ...existing.heatmap, ...activeGitlab.heatmap },
         }
       }
@@ -657,7 +833,14 @@ async function mergeGitlabWithArchives(activeGitlab) {
     return (
       activeGitlab || {
         heatmap: {},
-        stats: { totalEvents: 0, daysActive: 0, mergeRequests: { opened: 0, merged: 0 }, languages: [] },
+        stats: {
+          totalEvents: 0,
+          daysActive: 0,
+          mergeRequests: { opened: 0, merged: 0 },
+          languages: [],
+          languagesByYear: {},
+          languagesLastYear: [],
+        },
       }
     )
   }
@@ -669,6 +852,8 @@ async function mergeGitlabWithArchives(activeGitlab) {
   let mrOpened = 0
   let mrMerged = 0
   const langTotals = {}
+  const yearLangTotals = {}
+  const lastYearLangTotals = {}
 
   archives.forEach((arch) => {
     Object.entries(arch.heatmap || {}).forEach(([date, count]) => {
@@ -678,7 +863,20 @@ async function mergeGitlabWithArchives(activeGitlab) {
     mrOpened += Number((arch.stats && arch.stats.mergeRequests && arch.stats.mergeRequests.opened) || 0)
     mrMerged += Number((arch.stats && arch.stats.mergeRequests && arch.stats.mergeRequests.merged) || 0)
     ;((arch.stats && arch.stats.languages) || []).forEach((l) => {
+      if (!l || !l.name) return
       langTotals[l.name] = (langTotals[l.name] || 0) + (l.percentage || 0)
+    })
+    Object.entries((arch.stats && arch.stats.languagesByYear) || {}).forEach(([year, list]) => {
+      if (!Array.isArray(list)) return
+      if (!yearLangTotals[year]) yearLangTotals[year] = {}
+      list.forEach((l) => {
+        if (!l || !l.name) return
+        yearLangTotals[year][l.name] = (yearLangTotals[year][l.name] || 0) + (Number(l.percentage) || 0)
+      })
+    })
+    ;((arch.stats && arch.stats.languagesLastYear) || []).forEach((l) => {
+      if (!l || !l.name) return
+      lastYearLangTotals[l.name] = (lastYearLangTotals[l.name] || 0) + (Number(l.percentage) || 0)
     })
   })
 
@@ -690,6 +888,23 @@ async function mergeGitlabWithArchives(activeGitlab) {
     }))
     .sort((a, b) => b.percentage - a.percentage)
 
+  const normalizePeriodTotals = (totals) => {
+    const total = Object.values(totals).reduce((sum, value) => sum + value, 0)
+    if (total <= 0) return []
+    return Object.entries(totals)
+      .map(([name, value]) => ({
+        name,
+        percentage: Math.round((value / total) * 1000) / 10,
+      }))
+      .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name))
+  }
+
+  const languagesByYear = {}
+  Object.entries(yearLangTotals).forEach(([year, totals]) => {
+    const list = normalizePeriodTotals(totals)
+    if (list.length > 0) languagesByYear[year] = list
+  })
+
   return {
     heatmap: combinedHeatmap,
     stats: {
@@ -697,6 +912,8 @@ async function mergeGitlabWithArchives(activeGitlab) {
       daysActive: Object.keys(combinedHeatmap).length,
       mergeRequests: { opened: mrOpened, merged: mrMerged },
       languages,
+      languagesByYear,
+      languagesLastYear: normalizePeriodTotals(lastYearLangTotals),
     },
   }
 }

@@ -152,6 +152,34 @@ describe('buildRecapLanguageBreakdown', () => {
 
     expect(result.dev.map((language) => language.name)).toEqual(['TypeScript', 'C++', 'C', 'Python', 'Dart'])
   })
+
+  it('ignores a negligible second GitLab language so GitHub can fill the slots', () => {
+    const devData = {
+      platforms: {
+        github: {
+          languages: [
+            { name: 'Vue', bytes: 50, percentage: 50 },
+            { name: 'Python', bytes: 30, percentage: 30 },
+            { name: 'Dart', bytes: 20, percentage: 20 },
+            { name: 'JavaScript', bytes: 10, percentage: 10 },
+          ],
+        },
+        gitlab: {
+          stats: {
+            languages: [
+              { name: 'TypeScript', percentage: 99.9 },
+              { name: 'Shell', percentage: 0.1 },
+              { name: 'Dockerfile', percentage: 0 },
+            ],
+          },
+        },
+      },
+    } as unknown as DevActivityData
+
+    const result = buildRecapLanguageBreakdown(devData)
+
+    expect(result.dev.map((language) => language.name)).toEqual(['TypeScript', 'Vue', 'Python', 'Dart', 'JavaScript'])
+  })
 })
 
 describe('period-scoped dev languages', () => {
@@ -201,6 +229,7 @@ describe('period-scoped dev languages', () => {
 
     expect(model.languageScopes.dev).toBe('period')
     expect(model.languages.dev.map((language) => language.name)).toEqual(['TypeScript', 'Rust', 'Go'])
+    expect(model.sections.devLanguages).toBe(true)
   })
 
   it('falls back to all-time languages when period data is missing', () => {

@@ -414,6 +414,7 @@ const toLanguageStats = (distribution: Record<string, number> | null): RecapLang
       name,
       percentage: Math.round(percentage * 10) / 10,
     }))
+    .filter((item) => item.percentage > 0)
     .sort((a, b) => b.percentage - a.percentage || a.name.localeCompare(b.name))
 }
 
@@ -452,9 +453,13 @@ const mergeDevLanguageStats = (gitlabStats: RecapLanguageStat[], githubStats: Re
     }
   }
 
-  takeFrom(gitlabStats, GITLAB_LANGUAGE_SLOTS)
+  const gitlabPicks = [
+    ...gitlabStats.slice(0, 1),
+    ...gitlabStats.slice(1, GITLAB_LANGUAGE_SLOTS).filter((item) => item.percentage >= RECAP_THRESHOLDS.languageSecondShare),
+  ]
+  takeFrom(gitlabPicks, GITLAB_LANGUAGE_SLOTS)
   takeFrom(githubStats, DEV_LANGUAGE_LIMIT - result.length)
-  if (result.length < DEV_LANGUAGE_LIMIT) takeFrom(gitlabStats, DEV_LANGUAGE_LIMIT - result.length)
+  if (result.length < DEV_LANGUAGE_LIMIT) takeFrom(gitlabPicks, DEV_LANGUAGE_LIMIT - result.length)
 
   return result
 }
@@ -737,7 +742,8 @@ export const buildRecapViewModel = (period: RecapPeriod, data: RecapDataSources)
     cpStats.solved >= RECAP_THRESHOLDS.cpLanguageSolved &&
     cpStats.languages.length >= 2 &&
     (cpStats.languages[1]?.percentage ?? 0) >= RECAP_THRESHOLDS.languageSecondShare
-  const devLanguageBars = devLanguageStats.length >= 2 && (devLanguageStats[1]?.percentage ?? 0) >= RECAP_THRESHOLDS.languageSecondShare
+  const devLanguageShares = devLanguageStats.map((language) => language.percentage).sort((a, b) => b - a)
+  const devLanguageBars = devLanguageShares.length >= 2 && devLanguageShares[1] >= RECAP_THRESHOLDS.languageSecondShare
 
   return {
     period,
